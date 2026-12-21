@@ -365,6 +365,11 @@
       "path": "website/vite.config.ts",
       "received_sha256": "407b68b9750ce3756c8faa6354f09863f1df544f55a2cf5a1815e2e16163bbbb",
       "release_sha256": "8bf474a08b2dbc853e821804149b432f47215d82ca66aec54b280e2203c7237f"
+    },
+    {
+      "path": ".gitattributes",
+      "received_sha256": null,
+      "release_sha256": "f550f9cfe0929b712f59cb8383ed39942f7e810af54519691bf84bd0828ac62d"
     }
   ]
 }
