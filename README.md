@@ -40,7 +40,14 @@ git clone https://github.com/xxks-kkk/treetracker ../../cache/src/xxks-kkk__tree
 git -C ../../cache/src/xxks-kkk__treetracker checkout 4b82d9353812fe5612d5fca9111c465fa9b0ca5a
 ```
 
-Set `TTJ_REPO` to use a clone somewhere else. The runners import `prt.integrity` from the toolkit two levels above this folder. Then, from this folder:
+From the repository root, point `TTJ_REPO` at that complete pinned clone and expose the included receipt helpers:
+
+```sh
+export TTJ_REPO=/absolute/path/to/treetracker
+export PYTHONPATH="$PWD/vendor"
+```
+
+The runner tests check the upstream Git revision, so the vendored report subset alone is insufficient for the full test suite. These settings are required for the commands below; the website build does not need the complete clone.
 
 - Environment: `UV_PROJECT_ENVIRONMENT=$PWD/.venv uv sync --frozen --project environment --python 3.12`
 - Tests: `.venv/bin/python -m pytest -q tests` (15 tests)
