@@ -1,0 +1,29 @@
+{
+ "ran": true,
+ "command": "cd ./scripts && ../.venv/bin/python exec_sealed.py --out ./results/primary --receipt ./results/receipts/primary-run.json.gz",
+ "started": "2026-12-16T02:51:31+0530",
+ "finished": "2026-12-16T02:51:33+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/primary/primary.json",
+  "results/primary/progress.jsonl",
+  "results/primary-rerun/primary.json",
+  "results/primary-rerun/progress.jsonl",
+  "results/primary-rerun/compare.json",
+  "results/receipts/primary-run.json.gz",
+  "results/receipts/primary-rerun.json.gz"
+ ],
+ "receipts": 2,
+ "primary": {
+  "endpoint": "accuracy of R2 minus the better constant rule, 126 queries, 46 clusters",
+  "delta": -0.38888888888888884,
+  "ci95": [
+   -0.5491832140383284,
+   -0.21373882690676588
+  ],
+  "target": "lower bound above 0",
+  "target_met": false,
+  "verdict": "rule worse than the better constant"
+ },
+ "rerun_matched": true
+}

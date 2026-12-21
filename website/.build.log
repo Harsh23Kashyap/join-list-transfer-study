@@ -1,0 +1,24 @@
+
+> build
+> npm run data && vite build
+
+
+> data
+> python3 build/project_data.py
+
+wrote website/public/data.json 126 queries {'keep': 96, 'probe': 47, 'tipping': 35, 'tipping_rev': 93}
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 13 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/404.html                                                  0.71 kB │ gzip: 0.41 kB
+dist/assets/besley-latin-ext-wght-normal-Dt3OBXk7.woff2       18.55 kB
+dist/assets/albert-sans-latin-ext-wght-normal-BAo4qCk1.woff2  23.37 kB
+dist/assets/albert-sans-latin-wght-normal-BJ0ssN8N.woff2      32.02 kB
+dist/index.html                                               35.35 kB │ gzip: 9.07 kB
+dist/assets/besley-latin-wght-normal-IX-hlgPH.woff2           36.59 kB
+dist/assets/style-BRYk8Kbh.css                                22.82 kB │ gzip: 5.41 kB
+dist/assets/style-B56Zw9RZ.js                                  0.71 kB │ gzip: 0.40 kB
+dist/assets/main-DGA2YB-1.js                                  10.35 kB │ gzip: 4.20 kB
+✓ built in 1.93s

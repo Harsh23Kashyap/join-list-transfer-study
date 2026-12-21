@@ -1,0 +1,4 @@
+{"t": 1797379238.990651, "event": "start", "commit": "4b82d9353812fe5612d5fca9111c465fa9b0ca5a"}
+{"t": 1797379239.0122392, "event": "loaded", "bench": "job"}
+{"t": 1797379239.0328221, "event": "loaded", "bench": "tpch"}
+{"t": 1797379245.006787, "event": "done", "out": "results/amendment-1-rerun-clean/primary/primary.json"}

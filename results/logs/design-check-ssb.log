@@ -1,0 +1,51 @@
+{
+ "slice": "ssb",
+ "kappa": 1.5,
+ "tau": 250.0,
+ "R1_all": {
+  "delta": 0.0,
+  "ci95": [
+   -0.38461538461538464,
+   0.23076923076923084
+  ],
+  "acc_rule": 0.5384615384615384,
+  "acc_const": 0.5384615384615384,
+  "n_queries": 13,
+  "n_clusters": 13,
+  "n_keep_correct": 7,
+  "share_helps": 0.46153846153846156,
+  "rule": "R1",
+  "material": 0.0,
+  "verdict": "inconclusive"
+ },
+ "R2_all": {
+  "delta": 0.46153846153846156,
+  "ci95": [
+   0.22884615384615556,
+   0.46153846153846156
+  ],
+  "acc_rule": 1.0,
+  "acc_const": 0.5384615384615384,
+  "n_queries": 13,
+  "n_clusters": 13,
+  "n_keep_correct": 13,
+  "share_helps": 0.46153846153846156,
+  "rule": "R2",
+  "material": 0.0,
+  "verdict": "rule better than the better constant"
+ },
+ "R2_vs_R1": {
+  "diff": 0.46153846153846156,
+  "ci95": [
+   0.23076923076923078,
+   0.6923076923076923
+  ],
+  "only_b_correct": 6,
+  "only_a_correct": 0,
+  "n": 13,
+  "a": "R1",
+  "b": "R2"
+ },
+ "R1_best_any_threshold_either_direction": 10,
+ "R1_any_threshold_in_182_318": 9
+}

@@ -1,0 +1,24 @@
+{
+ "started": "2026-12-16T02:51:41+0530",
+ "finished": "2026-12-16T02:51:44+0530",
+ "returncode": 0,
+ "seconds": 2.258,
+ "stderr_tail": ""
+}
+{
+ "delta": -0.38888888888888884,
+ "ci95": [
+  -0.5491832140383284,
+  -0.21373882690676588
+ ],
+ "acc_rule": 0.373015873015873,
+ "acc_const": 0.7619047619047619,
+ "n_queries": 126,
+ "n_clusters": 46,
+ "n_keep_correct": 47,
+ "share_helps": 0.7619047619047619,
+ "rule": "R2",
+ "material": 0.0,
+ "verdict": "rule worse than the better constant"
+}
+

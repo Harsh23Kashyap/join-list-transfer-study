@@ -1,0 +1,4 @@
+{"t": 1797369702.392106, "event": "start", "commit": "4b82d9353812fe5612d5fca9111c465fa9b0ca5a"}
+{"t": 1797369702.396684, "event": "loaded", "bench": "job"}
+{"t": 1797369702.398412, "event": "loaded", "bench": "tpch"}
+{"t": 1797369704.064138, "event": "done", "out": "results/primary-rerun/primary.json"}

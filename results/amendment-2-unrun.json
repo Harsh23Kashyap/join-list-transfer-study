@@ -1,0 +1,27 @@
+{
+ "label": "unrun",
+ "what": "AMENDMENT-2: fresh paired TTJ timings with and without the no-good list on this laptop (ruling 2)",
+ "sealed": false,
+ "why_unrun": [
+  "No data on the laptop: the timing run needs DuckDB 0.7.0 databases for TPC-H SF1 (dbgen build and generation, then setup-tpch.sh and tpch/duckdb-setup.sh, whose paths are hard-coded to the authors' home folder) and for JOB (the IMDB dump, about 1.2 GB compressed, then setup-imdb.sh and the per-query predicate tables such as imdb.q1a_movie_companies).",
+  "Running the variants needs source edits the released benchmark does not expose as options: the @Param joinOperator lists in BenchmarkJOBWithPredicatesFixedHJOrderingShallow (and the TPC-H class) and db.url in treetracker-jdbc/src/main/resources/duckdb.properties, then a rebuild.",
+  "Memory: each JMH fork runs with -Xmx30G -Xms10G (BenchmarkJOBWithPredicatesFixedHJOrderingShallow line 31); this laptop holds about 44 of 48 GB, so the run needs the machine exclusively (a .timing-sensitive marker) and a smaller heap would itself be a deviation to seal.",
+  "Time: JMH iterations are time-based (3 warmup and 5 measurement iterations of 2 s); 126 queries x 2 variants x 5 forks x 16 s is at least 20,160 s (5.6 h) before fork start-up and per-fork data loading; the released means over both variants sum to 767.4 s per iteration pass, so slow queries add more.",
+  "The stage time box is 45 minutes; the data preparation and a sealed runner that has never been dry-run do not fit, so AMENDMENT-2 was not sealed (sealing untested runner code would force a further amendment on its first crash)."
+ ],
+ "engine_build": "results/engine-build.json (BUILD SUCCESS, two build-only deviations)",
+ "commands_in_order": [
+  "Read setup-tpch.sh, tpch/duckdb-setup.sh, setup-imdb.sh and every .sql they call in cache/build/treetracker-4b82d93/treeTracker/treetracker-benchmark/src/main/resources/ before running anything",
+  "Download DuckDB CLI v0.7.0 for macOS from https://github.com/duckdb/duckdb/releases/tag/v0.7.0 into cache/toolchains/duckdb-0.7.0 and record its sha256",
+  "Build TPC-H dbgen (https://github.com/electrum/tpch-dbgen or the TPC reference kit), generate SF1 into cache/datasets/tpch-sf1, then ingest with the duckdb-0.7.0 CLI into cache/datasets/tpch-sf1/tpch-s1.duckdb using tpch-duckdb.sql, tpch-abbreviated-duckdb.sql and tpch/duckdb-setup.sh with PROJECT_ROOT and DB_LOCATION rewritten (record the rewrite as a diff)",
+  "Download the IMDB dump used by JOB (http://event.cwi.nl/da/job/imdb.tgz), ingest with setup-imdb.sh steps into cache/datasets/imdb/imdb.duckdb (check df -h / keeps 12 GB free; the shared cache is already above its 18 GB cap, so ask the orchestrator first)",
+  "Write AMENDMENT-2.md (paired design: TTJHP and TTJHP_NO_NG alternating per fork, at least 5 fork pairs per query, label = sign of the mean paired log ratio with a fork-level interval, the same R1, R2 and always-keep scoring as AMENDMENT-1, resumable by query) and its runner, dry-run the runner on one SSB or TPC-H query outside the cohort, then seal both",
+  "touch ./.timing-sensitive",
+  "cd ../../toolkit && PRT_HEAVY_GB=32 python3 -m prt heavy -- sh -c 'cd ./scripts && ../.venv/bin/python run_amendment2.py --out ./results/amendment-2'   (runner not written; start detached with nohup so it survives the stage)"
+ ],
+ "estimated_cost": {
+  "machine_hours_at_least": 5.6,
+  "memory_gb_per_fork": "10 to 30 (JMH heap flags)",
+  "disk_gb": "about 2 for TPC-H SF1 and 4 to 6 for IMDB in DuckDB"
+ }
+}

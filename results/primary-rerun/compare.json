@@ -1,0 +1,22 @@
+{
+ "label": "same-environment rerun into a new run directory",
+ "environment": "same uv venv (.venv), new output directory results/primary-rerun, PYTHONDONTWRITEBYTECODE=1; not a fresh venv",
+ "commands": [
+  "cd scripts && ../.venv/bin/python exec_sealed.py --out <pkg>/results/primary-rerun --receipt <pkg>/results/receipts/primary-rerun.json.gz"
+ ],
+ "compared": [
+  "all keys of primary.json"
+ ],
+ "excluded_fields": [
+  "computed_at"
+ ],
+ "tolerances": {
+  "all": "exact"
+ },
+ "matched": true,
+ "differences": [],
+ "sha256": {
+  "results/primary/primary.json": "fe448c5e1294db67339c424fa04d59435dd72e82dabb7454f3ccafc9be99db43",
+  "results/primary-rerun/primary.json": "d2d0657f55aca95794c2541df33b44bb8e63a838295f0dc3716e83c71587d927"
+ }
+}

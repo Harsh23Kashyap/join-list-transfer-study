@@ -1,0 +1,842 @@
+{
+ "validator": "validate/validate_primary.py",
+ "label": "separately implemented local validation",
+ "scope": "analysis of the released measurements only (PROTOCOL.md Validation scope); the authors' timings are not re-measured",
+ "inputs": {
+  "results/primary-rerun/primary.json": "d2d0657f55aca95794c2541df33b44bb8e63a838295f0dc3716e83c71587d927",
+  "<repo>/results/job/with_predicates/hj_ordering_hj/2025-02-23T02:27:39.886971Z_perf_report.csv": "02516626d368c3db20383b630d0e8bff225ebe0833614833ad036c773680f9c2",
+  "<repo>/results/tpch/with_predicates/hj_ordering_hj/2025-02-24T22:31:49.878671Z_perf_report.csv": "2e257b190ae425316145f566e3663b0b47a6f8be5bce7e90c7c4e8c0b9baf342",
+  "<repo>/results/others/simple-cost-model-with-predicates/hj_ordering_hj/job/HASH_JOIN_JOB_aggregagateStatistics.csv": "acb810e00431527dd81c347ad6cc67c9e2e90926d75d5acaecf1d4a3a4c732c1",
+  "<repo>/results/others/simple-cost-model-with-predicates/hj_ordering_hj/job/TTJHP_JOB_aggregagateStatistics.csv": "d8f4bfdaca4a48968897e489cfb779b7483729d2c3f1080aba3a7b54e7ef2bc9",
+  "<repo>/results/others/simple-cost-model-with-predicates/hj_ordering_hj/job/TTJHP_NO_NG_JOB_aggregagateStatistics.csv": "2010005c6460106b507871fd3359acc374e5e5c631e68667dcfba280e10d2fc4",
+  "<repo>/results/others/simple-cost-model-with-predicates/hj_ordering_hj/job/Yannakakis1Pass_JOB_aggregagateStatistics.csv": "5f25101535c21a9dd24c544dd7518db49fa582cb2e9a0622a193ca923b6b010d",
+  "<repo>/results/others/simple-cost-model-with-predicates/hj_ordering_hj/tpch/HASH_JOIN_TPCH_aggregagateStatistics.csv": "87954ddd9bd2c5b153b7e34a9157d67ddb8a8ac709e37ebd06b9445e08798944",
+  "<repo>/results/others/simple-cost-model-with-predicates/hj_ordering_hj/tpch/TTJHP_TPCH_aggregagateStatistics.csv": "520cb01d4ebccf27eab77d97ee1e3d478bcde62167ee67b820852ca95917313f",
+  "<repo>/results/others/simple-cost-model-with-predicates/hj_ordering_hj/tpch/TTJHP_NO_NG_TPCH_aggregagateStatistics.csv": "7ea5b28bd21b1a6cb7edf7cf19989ae4b06018ae8bbf8967a67718ab24ac90e7",
+  "<repo>/results/others/simple-cost-model-with-predicates/hj_ordering_hj/tpch/Yannakakis1Pass_TPCH_aggregagateStatistics.csv": "3fe9421b58207a9e3cef447474e2f599af297415726da06322e232fe785c0ae3"
+ },
+ "passed": true,
+ "n_checks": 132,
+ "n_failed": 0,
+ "checks": [
+  {
+   "name": "input hash 2025-02-23T02:27:39.886971Z_perf_report.csv",
+   "ok": true,
+   "detail": "record 02516626d368, file 02516626d368"
+  },
+  {
+   "name": "input hash 2025-02-24T22:31:49.878671Z_perf_report.csv",
+   "ok": true,
+   "detail": "record 2e257b190ae4, file 2e257b190ae4"
+  },
+  {
+   "name": "input hash HASH_JOIN_JOB_aggregagateStatistics.csv",
+   "ok": true,
+   "detail": "record acb810e00431, file acb810e00431"
+  },
+  {
+   "name": "input hash TTJHP_JOB_aggregagateStatistics.csv",
+   "ok": true,
+   "detail": "record d8f4bfdaca4a, file d8f4bfdaca4a"
+  },
+  {
+   "name": "input hash TTJHP_NO_NG_JOB_aggregagateStatistics.csv",
+   "ok": true,
+   "detail": "record 2010005c6460, file 2010005c6460"
+  },
+  {
+   "name": "input hash Yannakakis1Pass_JOB_aggregagateStatistics.csv",
+   "ok": true,
+   "detail": "record 5f25101535c2, file 5f25101535c2"
+  },
+  {
+   "name": "input hash HASH_JOIN_TPCH_aggregagateStatistics.csv",
+   "ok": true,
+   "detail": "record 87954ddd9bd2, file 87954ddd9bd2"
+  },
+  {
+   "name": "input hash TTJHP_TPCH_aggregagateStatistics.csv",
+   "ok": true,
+   "detail": "record 520cb01d4ebc, file 520cb01d4ebc"
+  },
+  {
+   "name": "input hash TTJHP_NO_NG_TPCH_aggregagateStatistics.csv",
+   "ok": true,
+   "detail": "record 7ea5b28bd21b, file 7ea5b28bd21b"
+  },
+  {
+   "name": "input hash Yannakakis1Pass_TPCH_aggregagateStatistics.csv",
+   "ok": true,
+   "detail": "record 3fe9421b5820, file 3fe9421b5820"
+  },
+  {
+   "name": "record commit is the pinned commit",
+   "ok": true,
+   "detail": "4b82d9353812fe5612d5fca9111c465fa9b0ca5a"
+  },
+  {
+   "name": "cohort: 113 JOB plus 13 TPC-H queries, no SSB",
+   "ok": true,
+   "detail": "126 recomputed"
+  },
+  {
+   "name": "per_query has the same members as the raw cohort",
+   "ok": true,
+   "detail": "126 rows, 126 distinct"
+  },
+  {
+   "name": "per_query rows follow the perf report column order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cohort clusters: 33 JOB templates plus 13 TPC-H queries",
+   "ok": true,
+   "detail": "46"
+  },
+  {
+   "name": "per-query labels and features equal the recomputation",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary R2: n_queries",
+   "ok": true,
+   "detail": "126 vs 126"
+  },
+  {
+   "name": "primary R2: n_clusters",
+   "ok": true,
+   "detail": "46 vs 46"
+  },
+  {
+   "name": "primary R2: n_keep_correct equals rule-correct count",
+   "ok": true,
+   "detail": "47 vs 47"
+  },
+  {
+   "name": "primary R2: acc_rule",
+   "ok": true,
+   "detail": "record 0.373015873015873, recomputed 0.373015873015873"
+  },
+  {
+   "name": "primary R2: acc_const",
+   "ok": true,
+   "detail": "record 0.7619047619047619, recomputed 0.7619047619047619"
+  },
+  {
+   "name": "primary R2: share_helps",
+   "ok": true,
+   "detail": "record 0.7619047619047619, recomputed 0.7619047619047619"
+  },
+  {
+   "name": "primary R2: delta",
+   "ok": true,
+   "detail": "record -0.38888888888888884, recomputed -0.38888888888888884"
+  },
+  {
+   "name": "primary R2: interval ordered and contains the point",
+   "ok": true,
+   "detail": "[-0.5491832140383284, -0.21373882690676588]"
+  },
+  {
+   "name": "primary R2: verdict follows the protocol bands",
+   "ok": true,
+   "detail": "'rule worse than the better constant' vs 'rule worse than the better constant'"
+  },
+  {
+   "name": "primary R2: interval within 0.03 of a separate 10,000-resample cluster bootstrap",
+   "ok": true,
+   "detail": "record [-0.5491832140383284, -0.21373882690676588], second implementation [-0.5470085470085471, -0.2137404580152672]"
+  },
+  {
+   "name": "primary rule label is R2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "R1_all: n_queries",
+   "ok": true,
+   "detail": "126 vs 126"
+  },
+  {
+   "name": "R1_all: n_clusters",
+   "ok": true,
+   "detail": "46 vs 46"
+  },
+  {
+   "name": "R1_all: n_keep_correct equals rule-correct count",
+   "ok": true,
+   "detail": "35 vs 35"
+  },
+  {
+   "name": "R1_all: acc_rule",
+   "ok": true,
+   "detail": "record 0.2777777777777778, recomputed 0.2777777777777778"
+  },
+  {
+   "name": "R1_all: acc_const",
+   "ok": true,
+   "detail": "record 0.7619047619047619, recomputed 0.7619047619047619"
+  },
+  {
+   "name": "R1_all: share_helps",
+   "ok": true,
+   "detail": "record 0.7619047619047619, recomputed 0.7619047619047619"
+  },
+  {
+   "name": "R1_all: delta",
+   "ok": true,
+   "detail": "record -0.4841269841269841, recomputed -0.4841269841269841"
+  },
+  {
+   "name": "R1_all: interval ordered and contains the point",
+   "ok": true,
+   "detail": "[-0.6470588235294117, -0.30508474576271183]"
+  },
+  {
+   "name": "R1_all: verdict follows the protocol bands",
+   "ok": true,
+   "detail": "'rule worse than the better constant' vs 'rule worse than the better constant'"
+  },
+  {
+   "name": "R1_all: interval within 0.03 of a separate 10,000-resample cluster bootstrap",
+   "ok": true,
+   "detail": "record [-0.6470588235294117, -0.30508474576271183], second implementation [-0.6456692913385826, -0.30578512396694213]"
+  },
+  {
+   "name": "R2_material: n_queries",
+   "ok": true,
+   "detail": "50 vs 50"
+  },
+  {
+   "name": "R2_material: n_clusters",
+   "ok": true,
+   "detail": "29 vs 29"
+  },
+  {
+   "name": "R2_material: n_keep_correct equals rule-correct count",
+   "ok": true,
+   "detail": "16 vs 16"
+  },
+  {
+   "name": "R2_material: acc_rule",
+   "ok": true,
+   "detail": "record 0.32, recomputed 0.32"
+  },
+  {
+   "name": "R2_material: acc_const",
+   "ok": true,
+   "detail": "record 0.94, recomputed 0.94"
+  },
+  {
+   "name": "R2_material: share_helps",
+   "ok": true,
+   "detail": "record 0.94, recomputed 0.94"
+  },
+  {
+   "name": "R2_material: delta",
+   "ok": true,
+   "detail": "record -0.6199999999999999, recomputed -0.6199999999999999"
+  },
+  {
+   "name": "R2_material: interval ordered and contains the point",
+   "ok": true,
+   "detail": "[-0.7959183673469388, -0.4185940803382665]"
+  },
+  {
+   "name": "R2_material: verdict follows the protocol bands",
+   "ok": true,
+   "detail": "'rule worse than the better constant' vs 'rule worse than the better constant'"
+  },
+  {
+   "name": "R2_material: interval within 0.05 of a separate 10,000-resample cluster bootstrap",
+   "ok": true,
+   "detail": "record [-0.7959183673469388, -0.4185940803382665], second implementation [-0.7999999999999999, -0.42307692307692313]"
+  },
+  {
+   "name": "R1_material: n_queries",
+   "ok": true,
+   "detail": "50 vs 50"
+  },
+  {
+   "name": "R1_material: n_clusters",
+   "ok": true,
+   "detail": "29 vs 29"
+  },
+  {
+   "name": "R1_material: n_keep_correct equals rule-correct count",
+   "ok": true,
+   "detail": "6 vs 6"
+  },
+  {
+   "name": "R1_material: acc_rule",
+   "ok": true,
+   "detail": "record 0.12, recomputed 0.12"
+  },
+  {
+   "name": "R1_material: acc_const",
+   "ok": true,
+   "detail": "record 0.94, recomputed 0.94"
+  },
+  {
+   "name": "R1_material: share_helps",
+   "ok": true,
+   "detail": "record 0.94, recomputed 0.94"
+  },
+  {
+   "name": "R1_material: delta",
+   "ok": true,
+   "detail": "record -0.82, recomputed -0.82"
+  },
+  {
+   "name": "R1_material: interval ordered and contains the point",
+   "ok": true,
+   "detail": "[-0.9545454545454546, -0.6470281862745102]"
+  },
+  {
+   "name": "R1_material: verdict follows the protocol bands",
+   "ok": true,
+   "detail": "'rule worse than the better constant' vs 'rule worse than the better constant'"
+  },
+  {
+   "name": "R1_material: interval within 0.05 of a separate 10,000-resample cluster bootstrap",
+   "ok": true,
+   "detail": "record [-0.9545454545454546, -0.6470281862745102], second implementation [-0.9583333333333333, -0.6499999999999999]"
+  },
+  {
+   "name": "material threshold is ln 1.05",
+   "ok": true,
+   "detail": "record 0.04879016416943205, recomputed 0.04879016416943205"
+  },
+  {
+   "name": "R2_job_only: n_queries",
+   "ok": true,
+   "detail": "113 vs 113"
+  },
+  {
+   "name": "R2_job_only: n_clusters",
+   "ok": true,
+   "detail": "33 vs 33"
+  },
+  {
+   "name": "R2_job_only: n_keep_correct equals rule-correct count",
+   "ok": true,
+   "detail": "38 vs 38"
+  },
+  {
+   "name": "R2_job_only: acc_rule",
+   "ok": true,
+   "detail": "record 0.336283185840708, recomputed 0.336283185840708"
+  },
+  {
+   "name": "R2_job_only: acc_const",
+   "ok": true,
+   "detail": "record 0.8053097345132744, recomputed 0.8053097345132744"
+  },
+  {
+   "name": "R2_job_only: share_helps",
+   "ok": true,
+   "detail": "record 0.8053097345132744, recomputed 0.8053097345132744"
+  },
+  {
+   "name": "R2_job_only: delta",
+   "ok": true,
+   "detail": "record -0.4690265486725664, recomputed -0.4690265486725664"
+  },
+  {
+   "name": "R2_job_only: interval ordered and contains the point",
+   "ok": true,
+   "detail": "[-0.6346195652173913, -0.2935661183169884]"
+  },
+  {
+   "name": "R2_job_only: verdict follows the protocol bands",
+   "ok": true,
+   "detail": "'rule worse than the better constant' vs 'rule worse than the better constant'"
+  },
+  {
+   "name": "R2_job_only: interval within 0.03 of a separate 10,000-resample cluster bootstrap",
+   "ok": true,
+   "detail": "record [-0.6346195652173913, -0.2935661183169884], second implementation [-0.6339285714285714, -0.29729729729729726]"
+  },
+  {
+   "name": "R1_tau_182: n_queries",
+   "ok": true,
+   "detail": "126 vs 126"
+  },
+  {
+   "name": "R1_tau_182: n_clusters",
+   "ok": true,
+   "detail": "46 vs 46"
+  },
+  {
+   "name": "R1_tau_182: n_keep_correct equals rule-correct count",
+   "ok": true,
+   "detail": "35 vs 35"
+  },
+  {
+   "name": "R1_tau_182: acc_rule",
+   "ok": true,
+   "detail": "record 0.2777777777777778, recomputed 0.2777777777777778"
+  },
+  {
+   "name": "R1_tau_182: acc_const",
+   "ok": true,
+   "detail": "record 0.7619047619047619, recomputed 0.7619047619047619"
+  },
+  {
+   "name": "R1_tau_182: share_helps",
+   "ok": true,
+   "detail": "record 0.7619047619047619, recomputed 0.7619047619047619"
+  },
+  {
+   "name": "R1_tau_182: delta",
+   "ok": true,
+   "detail": "record -0.4841269841269841, recomputed -0.4841269841269841"
+  },
+  {
+   "name": "R1_tau_182: interval ordered and contains the point",
+   "ok": true,
+   "detail": "[-0.6470588235294117, -0.30508474576271183]"
+  },
+  {
+   "name": "R1_tau_182: verdict follows the protocol bands",
+   "ok": true,
+   "detail": "'rule worse than the better constant' vs 'rule worse than the better constant'"
+  },
+  {
+   "name": "R1_tau_318: n_queries",
+   "ok": true,
+   "detail": "126 vs 126"
+  },
+  {
+   "name": "R1_tau_318: n_clusters",
+   "ok": true,
+   "detail": "46 vs 46"
+  },
+  {
+   "name": "R1_tau_318: n_keep_correct equals rule-correct count",
+   "ok": true,
+   "detail": "35 vs 35"
+  },
+  {
+   "name": "R1_tau_318: acc_rule",
+   "ok": true,
+   "detail": "record 0.2777777777777778, recomputed 0.2777777777777778"
+  },
+  {
+   "name": "R1_tau_318: acc_const",
+   "ok": true,
+   "detail": "record 0.7619047619047619, recomputed 0.7619047619047619"
+  },
+  {
+   "name": "R1_tau_318: share_helps",
+   "ok": true,
+   "detail": "record 0.7619047619047619, recomputed 0.7619047619047619"
+  },
+  {
+   "name": "R1_tau_318: delta",
+   "ok": true,
+   "detail": "record -0.4841269841269841, recomputed -0.4841269841269841"
+  },
+  {
+   "name": "R1_tau_318: interval ordered and contains the point",
+   "ok": true,
+   "detail": "[-0.6470588235294117, -0.30508474576271183]"
+  },
+  {
+   "name": "R1_tau_318: verdict follows the protocol bands",
+   "ok": true,
+   "detail": "'rule worse than the better constant' vs 'rule worse than the better constant'"
+  },
+  {
+   "name": "R2_kappa_1.25: n_queries",
+   "ok": true,
+   "detail": "126 vs 126"
+  },
+  {
+   "name": "R2_kappa_1.25: n_clusters",
+   "ok": true,
+   "detail": "46 vs 46"
+  },
+  {
+   "name": "R2_kappa_1.25: n_keep_correct equals rule-correct count",
+   "ok": true,
+   "detail": "57 vs 57"
+  },
+  {
+   "name": "R2_kappa_1.25: acc_rule",
+   "ok": true,
+   "detail": "record 0.4523809523809524, recomputed 0.4523809523809524"
+  },
+  {
+   "name": "R2_kappa_1.25: acc_const",
+   "ok": true,
+   "detail": "record 0.7619047619047619, recomputed 0.7619047619047619"
+  },
+  {
+   "name": "R2_kappa_1.25: share_helps",
+   "ok": true,
+   "detail": "record 0.7619047619047619, recomputed 0.7619047619047619"
+  },
+  {
+   "name": "R2_kappa_1.25: delta",
+   "ok": true,
+   "detail": "record -0.3095238095238095, recomputed -0.3095238095238095"
+  },
+  {
+   "name": "R2_kappa_1.25: interval ordered and contains the point",
+   "ok": true,
+   "detail": "[-0.4645755629230557, -0.1428571428571429]"
+  },
+  {
+   "name": "R2_kappa_1.25: verdict follows the protocol bands",
+   "ok": true,
+   "detail": "'rule worse than the better constant' vs 'rule worse than the better constant'"
+  },
+  {
+   "name": "R2_kappa_1.75: n_queries",
+   "ok": true,
+   "detail": "126 vs 126"
+  },
+  {
+   "name": "R2_kappa_1.75: n_clusters",
+   "ok": true,
+   "detail": "46 vs 46"
+  },
+  {
+   "name": "R2_kappa_1.75: n_keep_correct equals rule-correct count",
+   "ok": true,
+   "detail": "38 vs 38"
+  },
+  {
+   "name": "R2_kappa_1.75: acc_rule",
+   "ok": true,
+   "detail": "record 0.30158730158730157, recomputed 0.30158730158730157"
+  },
+  {
+   "name": "R2_kappa_1.75: acc_const",
+   "ok": true,
+   "detail": "record 0.7619047619047619, recomputed 0.7619047619047619"
+  },
+  {
+   "name": "R2_kappa_1.75: share_helps",
+   "ok": true,
+   "detail": "record 0.7619047619047619, recomputed 0.7619047619047619"
+  },
+  {
+   "name": "R2_kappa_1.75: delta",
+   "ok": true,
+   "detail": "record -0.4603174603174603, recomputed -0.4603174603174603"
+  },
+  {
+   "name": "R2_kappa_1.75: interval ordered and contains the point",
+   "ok": true,
+   "detail": "[-0.6153846153846154, -0.2905982905982906]"
+  },
+  {
+   "name": "R2_kappa_1.75: verdict follows the protocol bands",
+   "ok": true,
+   "detail": "'rule worse than the better constant' vs 'rule worse than the better constant'"
+  },
+  {
+   "name": "R2_vs_R1: diff",
+   "ok": true,
+   "detail": "record 0.09523809523809523, recomputed 0.09523809523809523"
+  },
+  {
+   "name": "R2_vs_R1: discordant counts",
+   "ok": true,
+   "detail": "record 15/3, recomputed 15/3"
+  },
+  {
+   "name": "R2_vs_R1: discordant identity only2 minus only1 equals correct-count difference",
+   "ok": true,
+   "detail": "15-3 vs 47-35"
+  },
+  {
+   "name": "R2_vs_R1: at or above the discordant floor of 10",
+   "ok": true,
+   "detail": "18"
+  },
+  {
+   "name": "R2_vs_R1: interval within 0.03 of a separate bootstrap",
+   "ok": true,
+   "detail": "record [0.019043126684636126, 0.17037037037037037], second implementation [0.018018018018018018, 0.1693548387096774]"
+  },
+  {
+   "name": "time_R2: on_over_rule",
+   "ok": true,
+   "detail": "record 0.9628111377044299, recomputed 0.9628111377044299"
+  },
+  {
+   "name": "time_R2: on_over_oracle",
+   "ok": true,
+   "detail": "record 1.0041913856660964, recomputed 1.0041913856660964"
+  },
+  {
+   "name": "time_R2: oracle identity (always-on over oracle is at least 1)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "time_R2: intervals within 0.005 of a separate bootstrap",
+   "ok": true,
+   "detail": "record [0.9481427918033926, 0.9765240028358183] [1.0020895386503377, 1.0067311456830135], second implementation [0.9484605848451433, 0.9763290917198972] [1.0020913400935991, 1.0067356704795778]"
+  },
+  {
+   "name": "time_R1: on_over_rule",
+   "ok": true,
+   "detail": "record 0.9315841326544424, recomputed 0.9315841326544424"
+  },
+  {
+   "name": "time_R1: on_over_oracle",
+   "ok": true,
+   "detail": "record 1.0041913856660964, recomputed 1.0041913856660964"
+  },
+  {
+   "name": "time_R1: oracle identity (always-on over oracle is at least 1)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "time_R1: intervals within 0.005 of a separate bootstrap",
+   "ok": true,
+   "detail": "record [0.9052021571645988, 0.9551357048955742] [1.0020895386503377, 1.0067311456830135], second implementation [0.9059047299049707, 0.9548032010635079] [1.0020913400935991, 1.0067356704795778]"
+  },
+  {
+   "name": "job table1_ttj_over_hj",
+   "ok": true,
+   "detail": "record {'average': 1.124653109696235, 'max': 13.0, 'max_query': '16b', 'min': 1.0, 'min_query': '1a', 'n': 113}, recomputed {'average': 1.124653109696235, 'max': 13.0, 'max_query': '16b', 'min': 1.0, 'min_query': '1a', 'n': 113}"
+  },
+  {
+   "name": "job table1_ttj_over_ya",
+   "ok": true,
+   "detail": "record {'average': 1.6268337010049063, 'max': 9.5, 'max_query': '16b', 'min': 0.2, 'min_query': '6a', 'n': 113}, recomputed {'average': 1.6268337010049063, 'max': 9.5, 'max_query': '16b', 'min': 0.2, 'min_query': '6a', 'n': 113}"
+  },
+  {
+   "name": "job zero_overhead_ttj",
+   "ok": true,
+   "detail": "record {'n': 113, 'above': 0, 'equal': 0, 'below': 113}, recomputed {'n': 113, 'above': 0, 'equal': 0, 'below': 113}"
+  },
+  {
+   "name": "job zero_overhead_ttj_no_ng",
+   "ok": true,
+   "detail": "record {'n': 113, 'above': 0, 'equal': 20, 'below': 93}, recomputed {'n': 113, 'above': 0, 'equal': 20, 'below': 93}"
+  },
+  {
+   "name": "job: zero-overhead counts sum to n",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "tpch table1_ttj_over_hj",
+   "ok": true,
+   "detail": "record {'average': 1.0918729799747027, 'max': 1.9, 'max_query': '9', 'min': 1.0, 'min_query': '7', 'n': 13}, recomputed {'average': 1.0918729799747027, 'max': 1.9, 'max_query': '9', 'min': 1.0, 'min_query': '7', 'n': 13}"
+  },
+  {
+   "name": "tpch table1_ttj_over_ya",
+   "ok": true,
+   "detail": "record {'average': 1.3809041086802207, 'max': 3.7, 'max_query': '9', 'min': 0.7, 'min_query': '7', 'n': 13}, recomputed {'average': 1.3809041086802207, 'max': 3.7, 'max_query': '9', 'min': 0.7, 'min_query': '7', 'n': 13}"
+  },
+  {
+   "name": "tpch zero_overhead_ttj",
+   "ok": true,
+   "detail": "record {'n': 13, 'above': 0, 'equal': 4, 'below': 9}, recomputed {'n': 13, 'above': 0, 'equal': 4, 'below': 9}"
+  },
+  {
+   "name": "tpch zero_overhead_ttj_no_ng",
+   "ok": true,
+   "detail": "record {'n': 13, 'above': 0, 'equal': 10, 'below': 3}, recomputed {'n': 13, 'above': 0, 'equal': 10, 'below': 3}"
+  },
+  {
+   "name": "tpch: zero-overhead counts sum to n",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Theorem 4.10 bound: TTJ never above HJ in probes on the cohort",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "every recorded input hash (15 files, SSB included) matches the file on disk",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "repository HEAD is the pinned commit",
+   "ok": true,
+   "detail": "4b82d9353812fe5612d5fca9111c465fa9b0ca5a"
+  },
+  {
+   "name": "repository results/ tree is clean",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seal: every sealed file matches its sha256",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap two per-query rows",
+   "rejected": true,
+   "failed_checks": [
+    "per_query rows follow the perf report column order"
+   ]
+  },
+  {
+   "name": "reorder: swap TTJ times between two queries",
+   "rejected": true,
+   "failed_checks": [
+    "per-query labels and features equal the recomputation"
+   ]
+  },
+  {
+   "name": "reorder: swap two TTJ timing cells in the raw TPC-H perf report",
+   "rejected": true,
+   "failed_checks": [
+    "input hash 2025-02-24T22:31:49.878671Z_perf_report.csv",
+    "per-query labels and features equal the recomputation",
+    "primary R2: n_keep_correct equals rule-correct count",
+    "primary R2: acc_rule"
+   ]
+  },
+  {
+   "name": "score change: primary delta +0.01",
+   "rejected": true,
+   "failed_checks": [
+    "primary R2: delta"
+   ]
+  },
+  {
+   "name": "score change: R2 accuracy +1/126",
+   "rejected": true,
+   "failed_checks": [
+    "primary R2: acc_rule"
+   ]
+  },
+  {
+   "name": "score change: one per-query TTJ time x1.01",
+   "rejected": true,
+   "failed_checks": [
+    "per-query labels and features equal the recomputation"
+   ]
+  },
+  {
+   "name": "score change: one raw TTJ timing x1.2 with record unchanged",
+   "rejected": true,
+   "failed_checks": [
+    "input hash 2025-02-23T02:27:39.886971Z_perf_report.csv",
+    "per-query labels and features equal the recomputation",
+    "primary R2: n_keep_correct equals rule-correct count",
+    "primary R2: acc_rule"
+   ]
+  },
+  {
+   "name": "score change: time_R2 on_over_rule +0.001",
+   "rejected": true,
+   "failed_checks": [
+    "time_R2: on_over_rule"
+   ]
+  },
+  {
+   "name": "count change: n_keep_correct +1",
+   "rejected": true,
+   "failed_checks": [
+    "primary R2: n_keep_correct equals rule-correct count"
+   ]
+  },
+  {
+   "name": "count change: discordant only_b_correct +1",
+   "rejected": true,
+   "failed_checks": [
+    "R2_vs_R1: discordant counts"
+   ]
+  },
+  {
+   "name": "count change: zero-overhead above +1 on JOB",
+   "rejected": true,
+   "failed_checks": [
+    "job zero_overhead_ttj"
+   ]
+  },
+  {
+   "name": "membership change: drop one query",
+   "rejected": true,
+   "failed_checks": [
+    "per_query has the same members as the raw cohort",
+    "per_query rows follow the perf report column order"
+   ]
+  },
+  {
+   "name": "membership change: add an SSB query",
+   "rejected": true,
+   "failed_checks": [
+    "per_query has the same members as the raw cohort",
+    "per_query rows follow the perf report column order"
+   ]
+  },
+  {
+   "name": "membership change: move a query to another cluster",
+   "rejected": true,
+   "failed_checks": [
+    "per-query labels and features equal the recomputation"
+   ]
+  },
+  {
+   "name": "membership change: n_clusters 45",
+   "rejected": true,
+   "failed_checks": [
+    "primary R2: n_clusters"
+   ]
+  },
+  {
+   "name": "label flip: one query's helps",
+   "rejected": true,
+   "failed_checks": [
+    "per-query labels and features equal the recomputation"
+   ]
+  },
+  {
+   "name": "label flip: helps and both times swapped together",
+   "rejected": true,
+   "failed_checks": [
+    "per-query labels and features equal the recomputation"
+   ]
+  },
+  {
+   "name": "hash change: one input sha256",
+   "rejected": true,
+   "failed_checks": [
+    "input hash 2025-02-23T02:27:39.886971Z_perf_report.csv"
+   ]
+  },
+  {
+   "name": "interval change: lower bound above the point",
+   "rejected": true,
+   "failed_checks": [
+    "primary R2: interval ordered and contains the point"
+   ]
+  },
+  {
+   "name": "verdict change: primary called a tie",
+   "rejected": true,
+   "failed_checks": [
+    "primary R2: verdict follows the protocol bands"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": -0.38888888888888884,
+  "primary_endpoint_fraction": "47/126 - 96/126 = -49/126",
+  "acc_R2": 0.373015873015873,
+  "acc_better_constant": 0.7619047619047619,
+  "n_queries": 126,
+  "n_clusters": 46,
+  "n_helps": 96
+ }
+}

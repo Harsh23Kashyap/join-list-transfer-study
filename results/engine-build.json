@@ -1,0 +1,41 @@
+{
+ "label": "environment build (ruling 2), not a result",
+ "engine_commit": "4b82d9353812fe5612d5fca9111c465fa9b0ca5a",
+ "toolchain": {
+  "jdk": "Amazon Corretto 17.0.20 (installed at /Library/Java/JavaVirtualMachines/amazon-corretto-17.jdk)",
+  "maven": "Apache Maven 3.9.9, https://archive.apache.org/dist/maven/maven-3/3.9.9/binaries/apache-maven-3.9.9-bin.tar.gz, sha512 a555254d6b53d267965a3404ecb14e53c3827c09c3b94b5678835887ab404556bfaf78dcfe03ba76fa2508649dca8531c74bca4d5846513522404d48e8c4ac8b (matched the published .sha512)",
+  "maven_repo": "cache/toolchains/m2repo (128 MB)",
+  "build_dir": "cache/build/treetracker-4b82d93 (git archive export of treeTracker/)"
+ },
+ "attempts": [
+  {
+   "log": "results/logs/engine-build.log",
+   "exit_code": 143,
+   "what": "prt heavy waiter with PRT_HEAVY_GB=4 never got a slot (memory admission); stopped by the experimenter before the build began"
+  },
+  {
+   "log": "results/logs/engine-build-2.log",
+   "exit_code": 1,
+   "what": "BUILD FAILURE in treetracker-common: package org.redisson does not exist (the released root pom declares no org.redisson dependency; RedissonClientSupplier and RedissonNoGoodList import it)",
+   "started": "2026-12-16T05:14:29+0530"
+  },
+  {
+   "log": "results/logs/engine-build-3.log",
+   "exit_code": 1,
+   "what": "after the build-only patch results/logs/engine-build-patch.diff (adds org.redisson:redisson:3.17.7 to the build copy's root pom), BUILD FAILURE in treetracker-relational: 1 Checkstyle violation (whitespace before a closing parenthesis, InstantiateTestCases.java line 75)"
+  },
+  {
+   "log": "results/logs/engine-build-4.log",
+   "exit_code": 0,
+   "what": "BUILD SUCCESS with -Dcheckstyle.skip=true, all 7 modules, 57.2 s, finished 2026-12-16T05:17:43+0530",
+   "command": "cd ../../toolkit && MVN_EXTRA=-Dcheckstyle.skip=true MAVEN_OPTS=-Xmx2g PRT_HEAVY_GB=3 timeout 1500 python3 -m prt heavy -- sh ./scripts/build_engine.sh"
+  }
+ ],
+ "deviations_from_release": [
+  "org.redisson:redisson:3.17.7 added to the build copy's root pom (version chosen here, not stated by the authors); no benchmark path constructs RedissonNoGoodList",
+  "checkstyle skipped (style check only)"
+ ],
+ "benchmark_jar_sha256": "b2b02ca9e34f3d1352eafb8f795a50d8057229e8a5e5cee48066232e490bad1b",
+ "patch_sha256": "1ba091f3d07eefa0f087396ed32c45ca318cbe2a2d39d391e6877add5d3feaf1",
+ "built_within_an_hour": true
+}

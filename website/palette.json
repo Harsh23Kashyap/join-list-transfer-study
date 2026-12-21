@@ -1,0 +1,208 @@
+{
+ "pairs": [
+  {
+   "name": "light: ink on stone",
+   "fg": "#17130f",
+   "bg": "#f6f3f0",
+   "kind": "text"
+  },
+  {
+   "name": "light: ink on slab",
+   "fg": "#17130f",
+   "bg": "#e9e5e1",
+   "kind": "text"
+  },
+  {
+   "name": "light: ink on card",
+   "fg": "#17130f",
+   "bg": "#fcfaf8",
+   "kind": "text"
+  },
+  {
+   "name": "light: silt on stone",
+   "fg": "#605a53",
+   "bg": "#f6f3f0",
+   "kind": "text"
+  },
+  {
+   "name": "light: silt on slab",
+   "fg": "#605a53",
+   "bg": "#e9e5e1",
+   "kind": "text"
+  },
+  {
+   "name": "light: silt on card",
+   "fg": "#605a53",
+   "bg": "#fcfaf8",
+   "kind": "text"
+  },
+  {
+   "name": "light: petrol on stone",
+   "fg": "#03424c",
+   "bg": "#f6f3f0",
+   "kind": "text"
+  },
+  {
+   "name": "light: petrol on card",
+   "fg": "#03424c",
+   "bg": "#fcfaf8",
+   "kind": "text"
+  },
+  {
+   "name": "light: petrol_ink on petrol",
+   "fg": "#fcfaf8",
+   "bg": "#03424c",
+   "kind": "text"
+  },
+  {
+   "name": "light: ochre on card",
+   "fg": "#7e581b",
+   "bg": "#fcfaf8",
+   "kind": "text"
+  },
+  {
+   "name": "light: band_ink on band",
+   "fg": "#fcfaf8",
+   "bg": "#03424c",
+   "kind": "text"
+  },
+  {
+   "name": "light: band_muted on band",
+   "fg": "#bde4ec",
+   "bg": "#03424c",
+   "kind": "text"
+  },
+  {
+   "name": "light: band_wrong on band",
+   "fg": "#5fb9ca",
+   "bg": "#03424c",
+   "kind": "ui"
+  },
+  {
+   "name": "light: band_hurts on band",
+   "fg": "#dec199",
+   "bg": "#03424c",
+   "kind": "ui"
+  },
+  {
+   "name": "light: petrol on card",
+   "fg": "#03424c",
+   "bg": "#fcfaf8",
+   "kind": "ui"
+  },
+  {
+   "name": "light: ochre_fill on stone",
+   "fg": "#986d28",
+   "bg": "#f6f3f0",
+   "kind": "ui"
+  },
+  {
+   "name": "light: petrol on stone",
+   "fg": "#03424c",
+   "bg": "#f6f3f0",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: ink on stone",
+   "fg": "#fcfaf8",
+   "bg": "#17130f",
+   "kind": "text"
+  },
+  {
+   "name": "dark: ink on slab",
+   "fg": "#fcfaf8",
+   "bg": "#24201b",
+   "kind": "text"
+  },
+  {
+   "name": "dark: ink on card",
+   "fg": "#fcfaf8",
+   "bg": "#24201b",
+   "kind": "text"
+  },
+  {
+   "name": "dark: silt on stone",
+   "fg": "#aaa39d",
+   "bg": "#17130f",
+   "kind": "text"
+  },
+  {
+   "name": "dark: silt on slab",
+   "fg": "#aaa39d",
+   "bg": "#24201b",
+   "kind": "text"
+  },
+  {
+   "name": "dark: silt on card",
+   "fg": "#aaa39d",
+   "bg": "#24201b",
+   "kind": "text"
+  },
+  {
+   "name": "dark: petrol on stone",
+   "fg": "#5fb9ca",
+   "bg": "#17130f",
+   "kind": "text"
+  },
+  {
+   "name": "dark: petrol on card",
+   "fg": "#5fb9ca",
+   "bg": "#24201b",
+   "kind": "text"
+  },
+  {
+   "name": "dark: petrol_ink on petrol",
+   "fg": "#17130f",
+   "bg": "#5fb9ca",
+   "kind": "text"
+  },
+  {
+   "name": "dark: ochre on card",
+   "fg": "#dec199",
+   "bg": "#24201b",
+   "kind": "text"
+  },
+  {
+   "name": "dark: band_ink on band",
+   "fg": "#fcfaf8",
+   "bg": "#072c32",
+   "kind": "text"
+  },
+  {
+   "name": "dark: band_muted on band",
+   "fg": "#bde4ec",
+   "bg": "#072c32",
+   "kind": "text"
+  },
+  {
+   "name": "dark: band_wrong on band",
+   "fg": "#269eb2",
+   "bg": "#072c32",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: band_hurts on band",
+   "fg": "#dec199",
+   "bg": "#072c32",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: petrol on card",
+   "fg": "#5fb9ca",
+   "bg": "#24201b",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: ochre_fill on stone",
+   "fg": "#cba36c",
+   "bg": "#17130f",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: petrol on stone",
+   "fg": "#5fb9ca",
+   "bg": "#17130f",
+   "kind": "ui"
+  }
+ ]
+}

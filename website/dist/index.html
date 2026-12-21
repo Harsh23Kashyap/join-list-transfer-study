@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="arrow" data-motion>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>TreeTracker Join reproduction: the no-good list on held-out queries</title>
+  <meta name="description" content="A replay of the released TreeTracker Join runs, then a held-out test of its no-good list on 126 JOB and TPC-H queries, with a query bench.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TreeTracker Join reproduction: the no-good list on held-out queries">
+  <meta property="og:description" content="SSB Table 1 and Theorem 4.10 replayed from released runs, and rules for the no-good list scored on 126 queries they were not built from.">
+  <meta property="og:image" content="https://harsh-join-list-transfer-study.dhruv249983.chatgpt.site/share.png">
+  <meta property="og:url" content="https://harsh-join-list-transfer-study.dhruv249983.chatgpt.site/">
+  <link rel="canonical" href="https://harsh-join-list-transfer-study.dhruv249983.chatgpt.site/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="site-kind" content="tech">
+  <meta name="page-type" content="software">
+  <meta name="theme-color" content="#f6f3f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17130f" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/motion/motion.css">
+  <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+  <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+  <script type="module" crossorigin src="./assets/main-Cq01s_i5.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/style-CFrlxoyK.js">
+  <link rel="stylesheet" crossorigin href="./assets/style-yA1wvVw2.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__row">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="nav__logo" href="#main" aria-label="TreeTracker Join study, back to the top">
+      <svg class="mark" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="6" cy="6" r="3" fill="currentColor"/><circle cx="18" cy="6" r="3" fill="currentColor"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="18" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <span class="nav__name">TreeTracker Join study</span>
+    </a>
+    <nav class="nav__links" aria-label="Sections">
+      <a class="nav__link" href="#paper">Paper</a>
+      <a class="nav__link" href="#replay">Replay</a>
+      <a class="nav__link" href="#held-out">Held-out test</a>
+      <a class="nav__link" href="#runs">Other runs</a>
+      <a class="nav__link" href="#bench">Bench</a>
+      <a class="nav__link" href="#methods">Methods</a>
+    </nav>
+    <a class="btn btn--primary nav__cta" href="#bench">Compare the four rules</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text hero__grid">
+      <div class="hero__c">
+        <h1 id="hero-h">When should TreeTracker keep its no-good list?</h1>
+        <p class="hero__lead">The paper proves its join never makes more hash probes than binary hash join on the same plan. We replayed the released runs and tested when its no-good list should stay on, across 126 held-out JOB and TPC-H queries.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#bench">Compare the four rules</a>
+          <a class="btn btn--secondary hero__second" href="#paper">Read the paper's claims</a>
+        </div>
+      </div>
+      <div class="hero__window" data-ui role="group" aria-label="Three results from the released runs">
+        <div class="win__bar"><span class="win__dot"></span><span class="win__dot"></span><span class="win__dot"></span><span class="win__title">Released runs, repository commit 4b82d93</span></div>
+        <div class="win__body">
+          <article class="piece">
+            <p class="piece__title">Theorem 4.10 on the released counters</p>
+            <p class="piece__lead">Queries where TTJ made more hash probes than hash join, the control (an empty bar is zero):</p>
+            <ul class="bound-rows">
+              <li><span class="bound-rows__name">JOB</span><span class="bound-rows__bar" aria-hidden="true"></span><span class="bound-rows__value">0 of 113</span></li>
+              <li><span class="bound-rows__name">TPC-H</span><span class="bound-rows__bar" aria-hidden="true"></span><span class="bound-rows__value">0 of 13</span></li>
+              <li><span class="bound-rows__name">SSB</span><span class="bound-rows__bar" aria-hidden="true"></span><span class="bound-rows__value">0 of 13</span></li>
+            </ul>
+          </article>
+          <article class="piece">
+            <p class="piece__title">SSB Table 1, printed and replayed</p>
+            <table class="mini">
+              <thead><tr><th scope="col">TTJ over hash join</th><th scope="col">Printed</th><th scope="col">Replayed</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Average</th><td data-label="Printed">1.15x</td><td data-label="Replayed">1.15x</td></tr>
+                <tr><th scope="row">Saved query Q2.2, the fastest</th><td data-label="Printed">1.7x</td><td data-label="Replayed">1.7x</td></tr>
+                <tr><th scope="row">Q3.4, the slowest</th><td data-label="Printed">0.8x</td><td data-label="Replayed">0.8x</td></tr>
+              </tbody>
+            </table>
+          </article>
+          <article class="piece piece--wide">
+            <p class="piece__title">The question we tested next</p>
+            <p class="piece__lead">Section 6.1 draws a no-good list tipping point from 13 SSB queries: each list element removes 182 intermediate tuples on average where TTJ runs slower and 318 where it runs faster. On those queries the list slows TTJ on 7 of 13. Does the tipping point hold on queries it was not drawn from?</p>
+            <div class="mini-strip" role="img" aria-label="13 SSB queries: the list slows TTJ on 7 and speeds it up on 6"><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i></div>
+          </article>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section class="section" id="paper" aria-labelledby="paper-h">
+    <div class="wrap">
+      <h2 id="paper-h">What the TreeTracker Join paper claims</h2>
+      <div class="split">
+        <div class="split__text prose">
+          <p>TreeTracker Join (TTJ) runs a left-deep plan the way a binary hash join does. When a hash lookup fails, it jumps back to the relation that caused the failure and deletes that tuple from its hash table, so the same dead end is never probed again.</p>
+          <p>Theorem 4.10 proves the result the title rests on: on any query and any plan, TTJ makes at most as many hash lookups as binary hash join on the same plan.</p>
+          <p>TTJ can also keep a no-good list at the root relation: join keys known to fail, checked before each root tuple. Section 6.1 reports that on the SSB queries where TTJ runs slower, each list element removes 182 intermediate tuples on average, and 318 on the queries where it runs faster. It offers that tipping point to a future cost-based optimizer.</p>
+        </div>
+        <figure class="split__visual tree-card" role="img" aria-label="A join tree: the root relation keeps a no-good list; a failed lookup in a child jumps back to its parent and deletes the tuple that caused it">
+          <svg viewBox="0 0 560 420" width="100%" aria-hidden="true">
+            <rect x="8" y="8" width="544" height="404" rx="12" fill="#e9e5e1" class="svg-ground"/>
+            <g class="svg-line" stroke="#605a53" stroke-width="2" fill="none">
+              <path d="M270 104 L160 196"/><path d="M270 104 L400 196"/><path d="M160 236 L160 316"/>
+            </g>
+            <path class="svg-accent-stroke" d="M178 320 C 236 290, 236 250, 182 232" fill="none" stroke="#03424c" stroke-width="2.5" stroke-dasharray="6 6"/>
+            <path class="svg-accent" d="M182 232 l 12 -2 l -4 11 z" fill="#03424c"/>
+            <g class="svg-node">
+              <rect x="200" y="56" width="140" height="48" rx="8" fill="#fcfaf8" stroke="#17130f" stroke-width="1.5"/>
+              <rect x="90" y="196" width="140" height="48" rx="8" fill="#fcfaf8" stroke="#17130f" stroke-width="1.5"/>
+              <rect x="330" y="196" width="140" height="48" rx="8" fill="#fcfaf8" stroke="#17130f" stroke-width="1.5"/>
+              <rect x="90" y="316" width="140" height="48" rx="8" fill="#fcfaf8" stroke="#7e581b" stroke-width="2"/>
+            </g>
+            <g class="svg-text" font-family="Albert Sans Variable, sans-serif" font-size="22" fill="#17130f" text-anchor="middle">
+              <text x="270" y="88">Root R</text>
+              <text x="160" y="228">Parent S</text>
+              <text x="400" y="228">Child T</text>
+              <text x="160" y="348">Child U</text>
+            </g>
+            <g font-family="Albert Sans Variable, sans-serif" font-size="20" class="svg-muted" fill="#605a53">
+              <text x="240" y="292">lookup fails:<tspan> jump to S,</tspan></text>
+              <text x="240" y="318">delete its<tspan> tuple</tspan></text>
+            </g>
+            <rect x="352" y="28" width="192" height="112" rx="8" fill="#dff0f4" class="svg-soft" stroke="#03424c" stroke-width="1.5"/>
+            <g font-family="Albert Sans Variable, sans-serif" class="svg-accent-text" fill="#03424c">
+              <text x="368" y="60" font-size="22">No-good<tspan> list</tspan></text>
+              <text x="368" y="90" font-size="20">failed keys,<tspan> checked</tspan></text>
+              <text x="368" y="116" font-size="20">per root<tspan> tuple</tspan></text>
+            </g>
+          </svg>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="replay" aria-labelledby="replay-h">
+    <div class="wrap">
+      <h2 id="replay-h">Table 1 and Theorem 4.10 on the released runs</h2>
+      <div class="split">
+        <div class="split__text prose">
+          <p>We re-scored the timings and counters the authors released at repository commit 4b82d93, with the paper's own rounding, and did not rerun their engine. The SSB ratios match as printed; the 182 and 318 values match after rounding to the reported integers.</p>
+          <p>The JOB row of Table 1 matched only one released run: the 2024-12-22 report gives 1.11x, 12.6x on 16b and 0.9x on 11b, while the report the plotting code names does not.</p>
+          <p class="note">Evidence: released-output replay.</p>
+        </div>
+        <div class="split__visual scroll-region" data-ui role="region" aria-label="Printed and replayed values" tabindex="0">
+          <table class="data">
+            <caption class="sr-only">Paper values against values replayed from the released runs</caption>
+            <thead><tr><th scope="col">Value</th><th scope="col">Printed</th><th scope="col">Replayed</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">SSB, TTJ over hash join, average</th><td data-label="Printed">1.15x</td><td data-label="Replayed">1.15x</td></tr>
+              <tr><th scope="row">SSB, fastest query (Q2.2)</th><td data-label="Printed">1.7x</td><td data-label="Replayed">1.7x</td></tr>
+              <tr><th scope="row">SSB, slowest query (Q3.4)</th><td data-label="Printed">0.8x</td><td data-label="Replayed">0.8x</td></tr>
+              <tr><th scope="row">Tuples removed per list element, SSB queries where TTJ runs slower</th><td data-label="Printed">182</td><td data-label="Replayed">181.55</td></tr>
+              <tr><th scope="row">The same, SSB queries where TTJ runs faster</th><td data-label="Printed">318</td><td data-label="Replayed">317.61</td></tr>
+              <tr><th scope="row">JOB queries with more TTJ probes than hash join</th><td data-label="Printed">none, by the theorem</td><td data-label="Replayed">0 of 113</td></tr>
+              <tr><th scope="row">TPC-H queries, the same count</th><td data-label="Printed">none, by the theorem</td><td data-label="Replayed">0 of 13</td></tr>
+              <tr><th scope="row">SSB queries, the same count</th><td data-label="Printed">none, by the theorem</td><td data-label="Replayed">0 of 13</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement" id="setting" data-moment="word-highlight" aria-labelledby="setting-h">
+    <div class="wrap">
+      <h2 id="setting-h" class="mo-wh__text">The no-good list speeds TTJ up on 6 of 13 SSB queries, 91 of 113 JOB queries and 5 of 13 TPC-H queries.</h2>
+      <div class="setting-strips">
+        <div class="strip-row">
+          <p class="strip-row__label">SSB, where the tipping point was drawn: 13 queries</p>
+          <div class="strip strip--short" id="strip-ssb" role="img" aria-label="13 SSB queries: the list speeds TTJ up on 6 and slows it on 7"></div>
+        </div>
+        <div class="strip-row">
+          <p class="strip-row__label">JOB, held out: 113 queries</p>
+          <div class="strip" id="strip-job" role="img" aria-label="113 held-out JOB queries: the list speeds TTJ up on 91"></div>
+        </div>
+        <div class="strip-row">
+          <p class="strip-row__label">TPC-H, held out: 13 queries</p>
+          <div class="strip strip--short" id="strip-tpch" role="img" aria-label="13 held-out TPC-H queries: the list speeds TTJ up on 5"></div>
+        </div>
+        <p class="legend"><span class="key key--helps" aria-hidden="true"></span>List speeds TTJ up <span class="key key--hurts" aria-hidden="true"></span>List slows TTJ</p>
+        <p class="setting-note">The tipping point comes from the 13 SSB queries. The JOB and TPC-H counts come from the sealed reports. JOB holds 113 of the 126 held-out queries, so the pooled results below are mostly JOB results; each benchmark also gets its own line.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--brand" id="held-out" aria-labelledby="held-h">
+    <div class="wrap">
+      <h2 id="held-h">Held-out test on 126 JOB and TPC-H queries</h2>
+      <p class="section__lead">On the released reports the sealed protocol names, always keeping the list is within 0.42% of an oracle that picks the faster variant per query: time ratio 1.0042, 95% interval 1.0021 to 1.0067. Each rule below is scored against that fixed choice.</p>
+      <div class="ledger" id="ledger" role="img" aria-label="Decision ledger for 126 held-out queries: always keeping the list picked the faster variant on 96, the probe rule on 47, the tipping point on 35 in the Section 6.2 reading and on 93 in the other reading">
+        <div class="ledger__row"><div class="ledger__head"><p class="ledger__name">Measured faster variant</p><p class="ledger__count">126 queries</p></div><div class="ledger__cells" data-row="truth"></div></div>
+        <div class="ledger__row"><div class="ledger__head"><p class="ledger__name">Always keep the list</p><p class="ledger__count">96 of 126</p></div><div class="ledger__cells" data-row="keep"></div></div>
+        <div class="ledger__row"><div class="ledger__head"><p class="ledger__name">Probe rule (R2)</p><p class="ledger__count">47 of 126</p></div><div class="ledger__cells" data-row="probe"></div></div>
+        <div class="ledger__row"><div class="ledger__head"><p class="ledger__name">Tipping point, Section 6.2 reading</p><p class="ledger__count">35 of 126</p></div><div class="ledger__cells" data-row="tipping"></div></div>
+        <div class="ledger__row"><div class="ledger__head"><p class="ledger__name">Tipping point, other reading</p><p class="ledger__count">93 of 126</p></div><div class="ledger__cells" data-row="tipping_rev"></div></div>
+      </div>
+      <p class="legend legend--band"><span class="key key--band-helps" aria-hidden="true"></span>List speeds TTJ up <span class="key key--hurts" aria-hidden="true"></span>List slows TTJ <span class="key key--right" aria-hidden="true"></span>Rule picked the faster variant <span class="key key--wrong" aria-hidden="true"></span>Rule picked the slower one</p>
+      <dl class="results">
+        <div><dt>Probe rule (R2), the sealed primary</dt><dd>47 of 126 (37.3%) against 96 (76.2%): -0.389, 95% cluster interval -0.549 to -0.214. Its 1.5 cut point was tuned on the 13 SSB queries and fed the true probe counts, a best-case bound.</dd></div>
+        <div><dt>Tipping point, Section 6.2 reading</dt><dd>Keep the list when each element removes at least 250 tuples, this study's midpoint of 182 and 318: 35 of 126 (27.8%), -0.484, 95% interval -0.647 to -0.305, the same at 182 and 318.</dd></div>
+        <div><dt>Tipping point, other reading</dt><dd>Keep it when each element removes fewer than 250: 93 of 126, -0.024, 95% interval -0.088 to 0.033, a tie within the 0.15 margin, the same at 182, 250 and 318.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="runs" aria-labelledby="runs-h">
+    <div class="wrap">
+      <h2 id="runs-h">Verdicts by run, benchmark and label</h2>
+      <p class="section__lead">The same comparisons on the authors' other released runs, per benchmark and on JMH-decided queries, under a post hoc amendment sealed before it ran.</p>
+      <div class="scroll-region verdicts" data-ui role="region" aria-label="Verdict of each rule against always keeping the list, by setting" tabindex="0">
+        <table class="vtable">
+          <caption class="sr-only">Each rule against always keeping the list, in each setting it was scored in</caption>
+          <thead><tr><th scope="col">Setting</th><th scope="col">Always keep, correct</th><th scope="col">Probe rule (R2)</th><th scope="col">Tipping point, Section 6.2 reading</th><th scope="col">Tipping point, other reading</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Sealed reports, 126 queries</th><td data-label="Always keep, correct">96</td>
+              <td data-label="Probe rule (R2)"><span class="chip chip--worse">Worse</span><span class="vt__n">47, -0.389 (-0.549 to -0.214)</span></td>
+              <td data-label="Section 6.2 reading"><span class="chip chip--worse">Worse</span><span class="vt__n">35, -0.484 (-0.647 to -0.305)</span></td>
+              <td data-label="Other reading"><span class="chip chip--tie">Tie</span><span class="vt__n">93, -0.024 (-0.088 to 0.033)</span></td></tr>
+            <tr><th scope="row">The 2024-12-22 JOB run that matches Table 1, pooled with TPC-H, 126 queries</th><td data-label="Always keep, correct">79</td>
+              <td data-label="Probe rule (R2)"><span class="chip chip--open">Inconclusive</span><span class="vt__n">64, -0.119 (-0.286 to 0.046)</span></td>
+              <td data-label="Section 6.2 reading"><span class="chip chip--worse">Worse</span><span class="vt__n">50, -0.230 (-0.393 to -0.064)</span></td>
+              <td data-label="Other reading"><span class="chip chip--tie">Tie</span><span class="vt__n">78</span></td></tr>
+            <tr><th scope="row">Each of the 9 usable released JOB runs, 113 queries</th><td data-label="Always keep, correct">74 to 113</td>
+              <td data-label="Probe rule (R2)"><span class="chip chip--worse">Worse on 8</span><span class="chip chip--open">Inconclusive on 1</span><span class="vt__n">16 to 55 correct</span></td>
+              <td data-label="Section 6.2 reading"><span class="chip chip--worse">Worse on 9 of 9</span></td>
+              <td data-label="Other reading"><span class="chip chip--worse">Worse on 6</span><span class="chip chip--tie">Tie on 3</span></td></tr>
+            <tr><th scope="row">TPC-H alone, sealed report, 13 queries</th><td data-label="Always keep, correct">5</td>
+              <td data-label="Probe rule (R2)"><span class="chip chip--open">Inconclusive</span><span class="vt__n">9, +0.308 (-0.231 to 0.769)</span></td>
+              <td data-label="Section 6.2 reading"><span class="chip chip--open">Inconclusive</span></td>
+              <td data-label="Other reading"><span class="chip chip--open">Inconclusive</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="legend vlegend"><span class="chip chip--worse">Worse</span> the whole 95% interval is below 0 <span class="chip chip--tie">Tie</span> it lies within 0.15 of 0 <span class="chip chip--open">Inconclusive</span> neither</p>
+      <dl class="more">
+        <div><dt>JOB alone, sealed report, 113 queries in 33 templates</dt><dd>R2 picked the faster variant on 38 of 113 against 91: -0.469, 95% interval -0.629 to -0.294.</dd></div>
+        <div><dt>Queries the JMH error bars decide, sealed reports</dt><dd>45 of 113 JOB and 3 of 13 TPC-H. The list is faster on 47 of these 48; R2 is right on 14 (-0.688, -0.837 to -0.511), the other reading on 44 (inconclusive).</dd></div>
+        <div><dt>Oracle gap on each of the 9 usable JOB runs</dt><dd>Always keeping the list stays within 0.60% of the per-query oracle: time ratio 1.0000 to 1.0060, a descriptive spread.</dd></div>
+        <div><dt>Two other feature definitions, sealed reports</dt><dd>Counting intermediate tuples with NULLs gives the same 35 and 93 of 126; measuring the reduction against hash join gives 36 and 92.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="bench" aria-labelledby="bench-h" data-screen="free" style="--h: 2">
+    <div class="wrap">
+      <h2 id="bench-h">Query bench for the 126 held-out queries</h2>
+      <p class="section__lead">Pick a query to read its released counters and timings on the sealed reports, see which variant ran faster, and compare what each of the four rules would have chosen.</p>
+      <p id="status" class="status" role="status" aria-live="polite" aria-busy="true">Loading the saved results</p>
+      <div id="error" class="error" hidden>
+        <p>The saved results did not load. Check the connection and press Retry.</p>
+        <button id="retry" class="btn btn--secondary" type="button">Retry</button>
+      </div>
+      <div id="app" class="bench" hidden>
+        <div class="bench__list">
+          <p class="bench__how">Choose a benchmark, then a query. The four marks on each query are the four rules in order: always keep, R2, then the tipping point in the Section 6.2 reading and in the other reading. A filled mark is the faster variant, an outlined one the slower.</p>
+          <div class="seg" role="tablist" aria-label="Benchmark">
+            <button class="seg__tab" role="tab" type="button" data-bench="all" aria-selected="true" aria-controls="query-list">All benchmarks</button>
+            <button class="seg__tab" role="tab" type="button" data-bench="job" aria-selected="false" aria-controls="query-list" tabindex="-1">JOB</button>
+            <button class="seg__tab" role="tab" type="button" data-bench="tpch" aria-selected="false" aria-controls="query-list" tabindex="-1">TPC-H</button>
+          </div>
+          <div id="query-list" class="qlist" data-ui role="tabpanel" aria-label="Held-out queries"></div>
+          <div class="pager">
+            <button id="prev" class="btn btn--secondary" type="button">Previous page</button>
+            <p id="page-status" class="pager__status" aria-live="polite"></p>
+            <button id="next" class="btn btn--secondary" type="button">Next page</button>
+          </div>
+          <div class="play">
+            <button id="play" class="btn btn--secondary" type="button"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></span>Play through this list</button>
+            <button id="pause" class="btn btn--secondary" type="button" hidden><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg></span>Pause</button>
+            <button id="reset" class="btn btn--secondary" type="button"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></span>Back to the first query</button>
+            <p id="playstate" class="play__state" aria-live="polite">paused</p>
+          </div>
+        </div>
+        <div class="bench__detail" id="detail" data-ui aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="methods" aria-labelledby="methods-h">
+    <div class="wrap">
+      <h2 id="methods-h">Methods, limits and sources for this study</h2>
+      <div class="methods-grid">
+      <div class="disclosures">
+        <details>
+          <summary>What the query bench does<svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="prose"><p>It loads one data file built from the validated results and lists the 126 held-out queries with the labels of the sealed reports. For a chosen query it shows the released hash-probe counts of hash join, TTJ and TTJ without the list, the list size, the root relation's size, the two rule features and the three released timings. The download is a decision record with the data file's SHA-256 and the claim ids it rests on; <code>tools/check_export.py</code> rebuilds every field from the data file and rejects a record that differs.</p></div>
+        </details>
+        <details>
+          <summary>The held-out test, our extension<svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="prose">
+            <p>The protocol was locally hash-sealed before the held-out queries were scored. R2 keeps the list when it saves at least 1.5 hash probes per root tuple; the cut point was tuned on the 13 SSB queries. The root size it divides by is the row count of each query's own predicate-filtered table, so it is measured after predicates (a source trace); it varies across queries in 19 of 33 JOB templates. Intervals resample the 46 clusters (JOB templates and single TPC-H queries) 10,000 times.</p>
+            <p>The tipping point is scored in both directions. The Section 6.2 sentence of arXiv 2403.01631v4 ("surpassing the threshold where benefits outweigh costs") supports keeping the list above the threshold; the TODS revision manuscript drops that sentence, and the Section 6.1 sentence can also be read the other way. The other reading, the run sweep, the strata and the JMH check were added by an amendment, sealed before it ran.</p>
+            <p>On the 50 queries whose two variants differ by at least 5% in time, always keeping the list is correct on 47 (94%) and R2 on 16: -0.620, 95% interval -0.796 to -0.419. Paired on the same 126 queries, R2 beat the Section 6.2 reading by 0.095 (95% interval 0.019 to 0.170), with 15 queries correct under R2 only and 3 under the tipping point only. Following R2 instead of keeping the list makes TTJ slower: time ratio 0.963 (0.948 to 0.977); for the Section 6.2 reading, 0.932 (0.905 to 0.955).</p>
+            <p>In sample, on the 13 SSB queries it was tuned on, R2 picked the faster variant on 13 of 13; the 250 threshold in the Section 6.2 direction on 7 of 13, the same count as always omitting the list (always keeping it is correct on 6).</p>
+          </div>
+        </details>
+        <details>
+          <summary>Validation and the clean reruns<svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="prose">
+            <p>A second implementation of the sealed primary passed 132 of 132 checks and rejected 20 of 20 planted corruptions; a clean rerun matched the primary output on every key except the timestamp. A second implementation of the amendment, with its own cluster bootstrap, passed 2,522 of 2,522 checks and rejected 20 of 20 planted corruptions; its clean rerun in a fresh environment matched every key except the timestamp.</p>
+            <p>The first clean rerun did not match in 2 development-slice files, with 33 differences in all. They sit in the power-check development block, computed first with pre-seal code, and in 13 SSB baseline rows that gain one field.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Limits of this study<svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="prose">
+            <p>Every timing is the authors', from one machine; we measured nothing ourselves. The authors' Java engine at commit 4b82d93 built on this laptop with 2 build-only changes, but fresh paired timings were not run: the TPC-H and IMDB databases are not on the laptop, and the run needs at least 5.6 machine hours alone.</p>
+            <p>Each interval resamples JOB templates and TPC-H queries on the labels of the report it uses; it leaves out JMH and run-to-run noise, which the run sweep and the JMH check look at instead. Across the 9 usable released JOB runs, always keeping the list is correct on 74 to 113 of 113 queries, so the labels move between runs. R2 reads its feature from released counters, which a real optimizer would have to estimate first, so its score is a best-case bound.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Sources, licences and redaction<svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="prose">
+            <p>Paper: TreeTracker Join: Simple, Optimal, Fast, ACM Transactions on Database Systems, 2026, <a class="link" href="https://doi.org/10.1145/3774325">doi.org/10.1145/3774325</a>. The Section 6.2 sentence behind the scored direction is from the arXiv version, <a class="link" href="https://arxiv.org/abs/2403.01631v4">arxiv.org/abs/2403.01631v4</a>. Released code, timings and counters: <a class="link" href="https://github.com/xxks-kkk/treetracker">github.com/xxks-kkk/treetracker</a> at commit 4b82d93, MIT licence.</p>
+            <p>Fonts: Besley and Albert Sans, SIL Open Font License 1.1. Icons: Lucide, ISC licence. Hover and entrance layer and the statement moment: the tasteskill kit, MIT licence. The page shows query names, counters and timings only; no text written by people or models appears, so nothing needed redacting.</p>
+          </div>
+        </details>
+      </div>
+      <div class="labels scroll-region" data-ui role="region" aria-label="Evidence behind each result" tabindex="0">
+        <table class="data">
+          <caption class="sr-only">The evidence label of each result on this page</caption>
+          <thead><tr><th scope="col">Result</th><th scope="col">Evidence</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">SSB Table 1, the 182 and 318 values and the Theorem 4.10 counts</th><td class="wrap-cell" data-label="Evidence">released-output replay</td></tr>
+            <tr><th scope="row">The four rules on the sealed reports</th><td class="wrap-cell" data-label="Evidence">released-output replay; clean rerun; separately implemented local validation</td></tr>
+            <tr><th scope="row">The other reading, other runs, strata and JMH-decided queries</th><td class="wrap-cell" data-label="Evidence">AMENDMENT-1, post hoc, released-output replay; clean rerun; separately implemented local validation</td></tr>
+            <tr><th scope="row">JOB Table 1 on the 2024-12-22 run</th><td class="wrap-cell" data-label="Evidence">authored diagnostic; AMENDMENT-1 report sweep</td></tr>
+            <tr><th scope="row">The engine build at commit 4b82d93</th><td class="wrap-cell" data-label="Evidence">environment build, not a result; fresh timings unrun</td></tr>
+          </tbody>
+        </table>
+      </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="close">
+      <h2 id="close-h">Every held-out query, with its counters</h2>
+      <p class="close__line">The bench lists all 126 JOB and TPC-H queries the four rules were scored on.</p>
+      <a class="btn btn--primary" href="#bench">Compare the four rules</a>
+    </div>
+    <div class="directory">
+      <div class="directory__cols">
+        <div>
+          <h3>This study</h3>
+          <ul><li><a class="link" href="#paper">Paper claims</a></li><li><a class="link" href="#replay">Replay</a></li><li><a class="link" href="#held-out">Held-out test</a></li><li><a class="link" href="#runs">Other runs</a></li><li><a class="link" href="#methods">Methods and limits</a></li></ul>
+        </div>
+        <div>
+          <h3>Sources</h3>
+<p><a href="https://github.com/Harsh23Kashyap/join-list-transfer-study">Code and saved results</a></p>
+          <ul><li><a class="link" href="https://doi.org/10.1145/3774325">The paper</a></li><li><a class="link" href="https://github.com/xxks-kkk/treetracker">Released code and runs</a></li></ul>
+        </div>
+      </div>
+      <div class="legal">
+        <p>Study and website by Harsh Kashyap.</p>
+        <p>An independent study of TreeTracker Join: Simple, Optimal, Fast; not affiliated with or endorsed by its authors.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+<script type="module" src="./assets/motion/motion.js"></script>
+<script type="module" src="./assets/moments/moments.js"></script>
+</body>
+</html>

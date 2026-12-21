@@ -1,0 +1,180 @@
+{
+ "label": "authored diagnostic",
+ "sealed": false,
+ "reports": [
+  {
+   "file": "2024-07-28T21:32:30.182783Z_perf_report.csv",
+   "usable": true,
+   "sha256": "e2ec934763da04a5982e8e5636ae72f404ccb7730e883f855ddb611bd4baa8ba",
+   "n": 113,
+   "label_agrees_with_primary": 92,
+   "always_keep_correct": 110,
+   "r2_correct": 19,
+   "table1_ttj_over_hj": {
+    "average": 1.2959,
+    "max": 26.7,
+    "max_query": "16b",
+    "min": 1.0,
+    "min_query": "10a"
+   },
+   "ratio_16b": 26.719,
+   "ratio_11b": 1.077
+  },
+  {
+   "file": "2024-11-01T23:49:03.366177Z_perf_report.csv",
+   "usable": true,
+   "sha256": "699806c8a221309d8fc1ff0215a9cbc918f03c454012c6f01deee3d0d22151e0",
+   "n": 113,
+   "label_agrees_with_primary": 91,
+   "always_keep_correct": 113,
+   "r2_correct": 16,
+   "table1_ttj_over_hj": {
+    "average": 1.1204,
+    "max": 13.0,
+    "max_query": "16b",
+    "min": 0.9,
+    "min_query": "17c"
+   },
+   "ratio_16b": 12.971,
+   "ratio_11b": 0.965
+  },
+  {
+   "file": "2024-11-03T01:59:02.091966Z_perf_report.csv",
+   "usable": true,
+   "sha256": "1a79e89af556afc03ae1062ef629ba719b464c8756cadb972beff47c16165a3e",
+   "n": 113,
+   "label_agrees_with_primary": 91,
+   "always_keep_correct": 113,
+   "r2_correct": 16,
+   "table1_ttj_over_hj": {
+    "average": 1.1204,
+    "max": 13.0,
+    "max_query": "16b",
+    "min": 0.9,
+    "min_query": "17c"
+   },
+   "ratio_16b": 12.971,
+   "ratio_11b": 0.965
+  },
+  {
+   "file": "2024-11-03T23:22:33.790065Z_perf_report.csv",
+   "usable": true,
+   "sha256": "2acc94b35de9c7abafc0aefa6ea6e5d4f29eae60cf41233886db4a28dcc0e35b",
+   "n": 113,
+   "label_agrees_with_primary": 91,
+   "always_keep_correct": 113,
+   "r2_correct": 16,
+   "table1_ttj_over_hj": {
+    "average": 1.1204,
+    "max": 13.0,
+    "max_query": "16b",
+    "min": 0.9,
+    "min_query": "17c"
+   },
+   "ratio_16b": 12.971,
+   "ratio_11b": 0.965
+  },
+  {
+   "file": "2024-11-15T10:08:35.268269Z_perf_report.csv",
+   "usable": true,
+   "sha256": "080c76a69c17542fe6bccf097d0c18f5ee92c897eb20de007683723ab8028779",
+   "n": 113,
+   "label_agrees_with_primary": 91,
+   "always_keep_correct": 113,
+   "r2_correct": 16,
+   "table1_ttj_over_hj": {
+    "average": 1.1215,
+    "max": 13.0,
+    "max_query": "16b",
+    "min": 1.0,
+    "min_query": "10a"
+   },
+   "ratio_16b": 12.971,
+   "ratio_11b": 0.965
+  },
+  {
+   "file": "2024-11-23T00:15:19.317717Z_perf_report.csv",
+   "usable": true,
+   "sha256": "8e385c028c7de5954f0576417b6acfb64418623557094d71fc1f92c7e71e05e3",
+   "n": 113,
+   "label_agrees_with_primary": 97,
+   "always_keep_correct": 99,
+   "r2_correct": 30,
+   "table1_ttj_over_hj": {
+    "average": 1.1215,
+    "max": 13.0,
+    "max_query": "16b",
+    "min": 1.0,
+    "min_query": "10a"
+   },
+   "ratio_16b": 12.971,
+   "ratio_11b": 0.965
+  },
+  {
+   "file": "2024-11-24T23:40:33.613481Z_perf_report.csv",
+   "usable": true,
+   "sha256": "6d136fb7363e971ce6089937455d971538fc2f896cac3de06eed72e2004e0054",
+   "n": 113,
+   "label_agrees_with_primary": 97,
+   "always_keep_correct": 99,
+   "r2_correct": 30,
+   "table1_ttj_over_hj": {
+    "average": 1.1215,
+    "max": 13.0,
+    "max_query": "16b",
+    "min": 1.0,
+    "min_query": "10a"
+   },
+   "ratio_16b": 12.971,
+   "ratio_11b": 0.965
+  },
+  {
+   "file": "2024-12-22T01:26:27.330740Z_perf_report.csv",
+   "usable": true,
+   "sha256": "4c5cc250353e9f54ddce2c15723bbf12d092d28a777548b96d8077a0fa309725",
+   "n": 113,
+   "label_agrees_with_primary": 92,
+   "always_keep_correct": 74,
+   "r2_correct": 55,
+   "table1_ttj_over_hj": {
+    "average": 1.1117,
+    "max": 12.6,
+    "max_query": "16b",
+    "min": 0.9,
+    "min_query": "11b"
+   },
+   "ratio_16b": 12.565,
+   "ratio_11b": 0.947
+  },
+  {
+   "file": "2025-02-23T02:27:39.886971Z_perf_report.csv",
+   "usable": true,
+   "sha256": "02516626d368c3db20383b630d0e8bff225ebe0833614833ad036c773680f9c2",
+   "n": 113,
+   "label_agrees_with_primary": 113,
+   "always_keep_correct": 91,
+   "r2_correct": 38,
+   "table1_ttj_over_hj": {
+    "average": 1.1247,
+    "max": 13.0,
+    "max_query": "16b",
+    "min": 1.0,
+    "min_query": "10a"
+   },
+   "ratio_16b": 12.998,
+   "ratio_11b": 0.974
+  },
+  {
+   "file": "benchmarkjobwithpredicatesfixedhjorderingshallow-result-2024-07-07t17:19:27.127911_perf_report.csv",
+   "usable": false
+  },
+  {
+   "file": "benchmarkjobwithpredicatesfixedhjorderingshallow-result-2024-07-07t17:19:27.127911benchmarkjobwithpredicatesfixedhjorderingshallow-result-2024-07-22t16:51:01.516062_perf_report.csv",
+   "usable": false
+  },
+  {
+   "file": "benchmarkjobwithpredicatesfixedhjorderingshallow-result-2024-07-07t17:19:27.127911benchmarkjobwithpredicatesfixedhjorderingshallow-result-2025-06-22t18:18:33.669077_perf_report.csv",
+   "usable": false
+  }
+ ]
+}

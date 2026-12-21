@@ -1,0 +1,132 @@
+{
+ "paper": {
+  "title": "TreeTracker Join: Simple, Optimal, Fast",
+  "version": "DOI 10.1145/3774325 (ACM TODS 51(2), Article 12, 2026); reading copy: first author's posted TODS revision manuscript, December 2025, 30 pages (27 paper pages plus a 3-page response to referees)",
+  "url": "https://zhu45.org/posts/2026/Jan/03/from-theory-to-implementation-the-algorithm-design-journey-behind-treetracker-join/TODS-revision.pdf",
+  "version_of_record_url": "https://dl.acm.org/doi/pdf/10.1145/3774325",
+  "pdf_sha256": "5030ed860450c6d2c6ae3b4033a2ee4162a46c3e6fdc79d8933cf67e0fa3ec03"
+ },
+ "pages_total": 30,
+ "pages_read": 30,
+ "figures_total": 14,
+ "figures_inspected": [
+  "Fig. 1 (p2, three code listings: binary join, backjumping, tuple deletion), read as text",
+  "Fig. 2 (p6, GYO and parent pseudocode), page image viewed",
+  "Fig. 3 (p6, pipelined hash join and YA pseudocode), page image viewed",
+  "Fig. 4 (p8, TTJ pseudocode and unrolled execution), read as text",
+  "Fig. 5 (p13, TTJ with early probing and example), read as text",
+  "Fig. 6 (p14, run-time scatter plots HJ vs PostgreSQL, TTJ vs HJ, TTJ vs YA), page image viewed",
+  "Fig. 7 (p16, hash-probe scatter plots TTJ vs HJ and TTJ vs YA), page image viewed at 220 dpi",
+  "Fig. 8 (p17, bushy-plan run-time scatter plots), page image viewed",
+  "Fig. 9 (p18, TTJ with early probing vs DuckDB, RPT, YA+ on JOB), page image viewed",
+  "Fig. 10 (p20, query graph and two tree convolutions), page image viewed",
+  "Fig. 11 (p22, binary join plan and matching tree convolution), page image viewed",
+  "Fig. 12 (p27, Appendix C run-time scatter plots), page image viewed",
+  "Table 1 (p15, TTJ speed-up vs HJ and YA), read as text",
+  "Table 2 (p18, TTJ with early probing speed-up vs DuckDB, RPT, YA+), page image viewed"
+ ],
+ "also_compared": [
+  {
+   "doc": "arXiv 2403.01631v4 (20 pages)",
+   "sha256": "90511a2385ef067fc8b687c4b64125eebf3c33b4051aacdadfecec8e1a4a7520",
+   "how": "full text searched for the sections that differ from the revision; not read page by page"
+  },
+  {
+   "doc": "TODS initial submission, author copy TODS.pdf (20 pages)",
+   "sha256": "6501b34c0e6aec9b068ecc99b20ab8b73696f4f3d54929e6ae1d333b02e6e8ab",
+   "how": "full text searched; matches arXiv v4 in structure"
+  }
+ ],
+ "code": {
+  "repo": "https://github.com/xxks-kkk/treetracker",
+  "commit": "4b82d9353812fe5612d5fca9111c465fa9b0ca5a",
+  "license": "MIT",
+  "files_read": [
+   {
+    "path": "treeTracker/treetracker-relational/src/main/java/org/zhu45/treetracker/relational/operator/TupleBasedHighPerfTreeTrackerOneBetaHashTableOperator.java",
+    "lines": 381
+   },
+   {
+    "path": "treeTracker/treetracker-relational/src/main/java/org/zhu45/treetracker/relational/operator/TupleBaseTreeTrackerOneBetaHashTableOperator.java",
+    "lines": 341
+   },
+   {
+    "path": "treeTracker/treetracker-relational/src/main/java/org/zhu45/treetracker/relational/operator/TupleBasedHashJoinOperator.java",
+    "lines": 253
+   },
+   {
+    "path": "treeTracker/treetracker-relational/src/main/java/org/zhu45/treetracker/relational/operator/TupleBasedJoinOperator.java",
+    "lines": 342
+   },
+   {
+    "path": "treeTracker/treetracker-relational/src/main/java/org/zhu45/treetracker/relational/operator/TupleBasedHighPerfTableScanOperator.java",
+    "lines": 162
+   },
+   {
+    "path": "treeTracker/treetracker-relational/src/main/java/org/zhu45/treetracker/relational/operator/TupleBasedJoinStatisticsInformation.java",
+    "lines": 46
+   },
+   {
+    "path": "treeTracker/treetracker-relational/src/main/java/org/zhu45/treetracker/relational/operator/TupleBasedHashJoinStatisticsInformation.java",
+    "lines": 74
+   },
+   {
+    "path": "treeTracker/treetracker-relational/src/main/java/org/zhu45/treetracker/relational/operator/AggregateStatisticsInformation.java",
+    "lines": 190
+   },
+   {
+    "path": "treeTracker/treetracker-relational/src/main/java/org/zhu45/treetracker/relational/operator/TTJAggregateStatisticsInformation.java (lines 280 to 306, the consistency checks)",
+    "lines": 27
+   },
+   {
+    "path": "treeTracker/treetracker-benchmark/src/main/java/org/zhu45/treetracker/benchmark/GatherAdditionalStatistics.java",
+    "lines": 153
+   },
+   {
+    "path": "treeTracker/treetracker-benchmark/src/main/java/org/zhu45/treetracker/benchmark/tpch/Query3W.java",
+    "lines": 43
+   },
+   {
+    "path": "treeTracker/README.md",
+    "lines": 126
+   },
+   {
+    "path": "LICENSE",
+    "lines": 21
+   }
+  ]
+ },
+ "excluded": [
+  {
+   "path": "treeTracker/treetracker-benchmark/ (1,711 Java files, 142,837 lines) apart from the two files read",
+   "reason": "per-query benchmark classes and JMH harnesses; one representative query class (Query3W) read, the rest follow the same pattern and are outside the probe-counting component"
+  },
+  {
+   "path": "treeTracker/treetracker-relational/ other operators (YA full reducer, LIP, bloom, int-row and V2 variants), planner and rules",
+   "reason": "not on the TTJ vs HJ probe-count path; YA and planner code are read in a later stage only if the extension needs them"
+  },
+  {
+   "path": "treeTracker/treetracker-jdbc/, treetracker-common/, treetracker-multiway-join/, treetracker-csp/",
+   "reason": "data loading, row types, join-tree construction and the CSP TreeTracker; infrastructure, read on demand when the environment is built"
+  },
+  {
+   "path": "third-party/ (benchmark SQL and PostgreSQL setup)",
+   "reason": "query text and setup scripts; read in the environment stage before running anything"
+  },
+  {
+   "path": "scripts/ (284 files, plotting and setup)",
+   "reason": "plot and setup scripts; read before any is run"
+  },
+  {
+   "path": "results/ apart from the released aggregate statistics CSVs",
+   "reason": "timing JSON and profiling HTML; the probe-count CSVs under results/others/simple-cost-model-with-predicates/hj_ordering_hj were opened and summed"
+  }
+ ],
+ "open_questions": [
+  "Figure 7 axes run from 10^0 to about 10^4 (HJ) and 10^5 (YA), but the released probe counts reach 1.3e7 for a single TPC-H query and 2.05e9 summed over JOB; the unit or scaling of the plotted counts is not stated.",
+  "Figure 7 is labeled TTJ^OPT; which released variant it plots (TTJHP with the no-good list, or another) is not stated in the text.",
+  "The paper evaluates 13 of 22 TPC-H queries; the released statistics hold 16 TPC-H query classes (Q7 in two variants, Q19 in three). The mapping from 16 to 13 needs confirming before any count is compared.",
+  "The version of record (26 pages) could not be fetched by script or headless browser (ACM bot check); line-level agreement with the revision manuscript is unverified.",
+  "Released counts show TTJ equal to HJ on 4 of 16 TPC-H query classes and on 0 of 113 JOB and 0 of 13 SSB queries; the paper says only that a small number of points lie on the diagonal."
+ ]
+}

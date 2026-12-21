@@ -1,0 +1,109 @@
+{
+ "ran": true,
+ "amendment": "AMENDMENT-1.md",
+ "seal": "results/amendment-1-freeze.json",
+ "command": "cd ./scripts && ../.venv/bin/python exec_amendment.py --runner run_amendment1.py --out ./results/amendment-1 --receipt ./results/receipts/amendment-1-run.json.gz",
+ "started": "2026-12-16T05:13:10+0530",
+ "finished": "2026-12-16T05:13:11+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/amendment-1/amendment-1.json",
+  "results/amendment-1/progress.jsonl",
+  "results/receipts/amendment-1-run.json.gz",
+  "results/logs/amendment-1-run.log"
+ ],
+ "receipts": 1,
+ "stderr_note": "numpy matmul RuntimeWarnings (divide by zero, overflow, invalid) from the Accelerate BLAS path; every output value is finite and the weighted means equal an elementwise recomputation to 2.2e-16 (checked after the run on synthetic weights)",
+ "verdict_wording_note": "the verdict strings reuse the sealed analysis.verdict text, so a band against fixed always-keep reads 'rule worse than the better constant'",
+ "headline": {
+  "pooled": {
+   "R2": {
+    "n_correct": 47,
+    "n": 126,
+    "delta_vs_always_keep": -0.38888888888888884,
+    "ci95_vs_always_keep": [
+     -0.5496195844497245,
+     -0.21295384951881027
+    ],
+    "verdict_band": "rule worse than the better constant"
+   },
+   "R1_D1_250_fwd": {
+    "n_correct": 35,
+    "n": 126,
+    "delta_vs_always_keep": -0.4841269841269841,
+    "ci95_vs_always_keep": [
+     -0.6475409836065573,
+     -0.3057851239669422
+    ],
+    "verdict_band": "rule worse than the better constant"
+   },
+   "R1_D1_250_rev": {
+    "n_correct": 93,
+    "n": 126,
+    "delta_vs_always_keep": -0.023809523809523725,
+    "ci95_vs_always_keep": [
+     -0.08823529411764697,
+     0.03305785123966942
+    ],
+    "verdict_band": "tie within 0.15"
+   }
+  },
+  "oracle_gap_pooled": {
+   "on_over_oracle": 1.0041913856660964,
+   "ci95": [
+    1.0020930918426685,
+    1.0067307730351323
+   ]
+  },
+  "table1_report_pooled": {
+   "R2": {
+    "n_correct": 64,
+    "delta_vs_always_keep": -0.11904761904761907,
+    "ci95": [
+     -0.28571428571428575,
+     0.04580152671755722
+    ],
+    "band": "inconclusive"
+   },
+   "R1_D1_250_fwd": {
+    "n_correct": 50,
+    "delta_vs_always_keep": -0.23015873015873017,
+    "ci95": [
+     -0.3925925925925926,
+     -0.0642146788990826
+    ],
+    "band": "rule worse than the better constant"
+   },
+   "R1_D1_250_rev": {
+    "n_correct": 78,
+    "delta_vs_always_keep": -0.007936507936507908,
+    "ci95": [
+     -0.06201550387596899,
+     0.0423728813559322
+    ],
+    "band": "tie within 0.15"
+   },
+   "always_omit": {
+    "n_correct": 47,
+    "delta_vs_always_keep": -0.25396825396825395,
+    "ci95": [
+     -0.41732283464566927,
+     -0.08395356234096718
+    ],
+    "band": "rule worse than the better constant"
+   }
+  },
+  "jmh_decided_primary": {
+   "job": {
+    "decided": 45,
+    "of": 113,
+    "undetermined": 0
+   },
+   "tpch": {
+    "decided": 3,
+    "of": 13,
+    "undetermined": 0
+   }
+  }
+ }
+}

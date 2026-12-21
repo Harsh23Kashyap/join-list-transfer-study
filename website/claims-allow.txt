@@ -1,0 +1,18 @@
+# Structural numbers on the page that are not results. Each is a name, a level or a rule constant.
+# 95: the confidence level of every interval (95% interval), as worded in claims C2 to C4 and C8 to C10.
+95
+# 4.10: the theorem number (Theorem 4.10), named in claim C6.
+4.10
+# 6.1: the paper section that gives the tipping point (Section 6.1).
+6.1
+# 1.5: the probe rule's sealed cut point in probes saved per root tuple (PROTOCOL.md), the rule claim C2 scores.
+1.5
+# 2026: the paper's publication year in the citation.
+2026
+# 10.1145 and 3774325: the two parts of the paper's DOI.
+10.1145
+3774325
+# 1.1: the version of the SIL Open Font License named in the licence line.
+1.1
+# 2403: the first part of the arXiv identifier 2403.01631v4, the version that carries the Section 6.2 sentence.
+2403

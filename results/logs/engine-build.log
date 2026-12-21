@@ -1,0 +1,12 @@
+prt heavy: waiting (under 15 GB disk, or under PRT_HEAVY_GB + 8 GB unheld memory, + 14 GB while swap is over 6 GB and the compressor over 4 GB)
+prt heavy: waiting (under 15 GB disk, or under PRT_HEAVY_GB + 8 GB unheld memory, + 14 GB while swap is over 6 GB and the compressor over 4 GB)
+prt heavy: waiting (under 15 GB disk, or under PRT_HEAVY_GB + 8 GB unheld memory, + 14 GB while swap is over 6 GB and the compressor over 4 GB)
+prt heavy: waiting (under 15 GB disk, or under PRT_HEAVY_GB + 8 GB unheld memory, + 14 GB while swap is over 6 GB and the compressor over 4 GB)
+prt heavy: waiting (under 15 GB disk, or under PRT_HEAVY_GB + 8 GB unheld memory, + 14 GB while swap is over 6 GB and the compressor over 4 GB)
+prt heavy: waiting (under 15 GB disk, or under PRT_HEAVY_GB + 8 GB unheld memory, + 14 GB while swap is over 6 GB and the compressor over 4 GB)
+prt heavy: waiting (under 15 GB disk, or under PRT_HEAVY_GB + 8 GB unheld memory, + 14 GB while swap is over 6 GB and the compressor over 4 GB)
+prt heavy: waiting (under 15 GB disk, or under PRT_HEAVY_GB + 8 GB unheld memory, + 14 GB while swap is over 6 GB and the compressor over 4 GB)
+prt heavy: waiting (under 15 GB disk, or under PRT_HEAVY_GB + 8 GB unheld memory, + 14 GB while swap is over 6 GB and the compressor over 4 GB)
+prt heavy: waiting (under 15 GB disk, or under PRT_HEAVY_GB + 8 GB unheld memory, + 14 GB while swap is over 6 GB and the compressor over 4 GB)
+exit=143
+note: waiter stopped by the experimenter at 2026-12-16T05:14:20+0530 before the build started; relaunched with PRT_HEAVY_GB=3 and MAVEN_OPTS=-Xmx2g into engine-build-2.log

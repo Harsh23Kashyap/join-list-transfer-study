@@ -1,0 +1,34 @@
+{
+ "started": "2026-12-16T05:13:10+0530",
+ "finished": "2026-12-16T05:13:11+0530",
+ "returncode": 0,
+ "seconds": 1.736,
+ "stderr_tail": "./src/amendment1.py:74: RuntimeWarning: divide by zero encountered in matmul\n  return self.w @ np.asarray(x, dtype=float) / self.wsum\n./src/amendment1.py:74: RuntimeWarning: overflow encountered in matmul\n  return self.w @ np.asarray(x, dtype=float) / self.wsum\n./src/amendment1.py:74: RuntimeWarning: invalid value encountered in matmul\n  return self.w @ np.asarray(x, dtype=float) / self.wsum\n"
+}
+{
+ "R2": {
+  "n_correct": 47,
+  "delta_vs_always_keep": -0.38888888888888884,
+  "ci95_vs_always_keep": [
+   -0.5496195844497245,
+   -0.21295384951881027
+  ]
+ },
+ "R1_D1_250_fwd": {
+  "n_correct": 35,
+  "delta_vs_always_keep": -0.4841269841269841,
+  "ci95_vs_always_keep": [
+   -0.6475409836065573,
+   -0.3057851239669422
+  ]
+ },
+ "R1_D1_250_rev": {
+  "n_correct": 93,
+  "delta_vs_always_keep": -0.023809523809523725,
+  "ci95_vs_always_keep": [
+   -0.08823529411764697,
+   0.03305785123966942
+  ]
+ }
+}
+

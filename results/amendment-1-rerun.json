@@ -1,0 +1,64 @@
+{
+ "label": "clean rerun",
+ "scope": "AMENDMENT-1 (every rule, control, stratum, report and reconciliation) and the sealed primary",
+ "environment": "fresh venv rerun-env-a1 (outside environment/) built from environment/uv.lock with UV_NO_CACHE=1 through prt heavy (results/logs/amendment-1-rerun-env-build.log), Python, numpy, scipy, pandas 3.12.13 2.2.6 1.16.3 2.3.3; PYTHONDONTWRITEBYTECODE=1, PYTHONPYCACHEPREFIX set to an empty new folder, pytest cache provider off, minimal environment with no credentials; new output directory results/amendment-1-rerun-clean; the venv is deleted after this run",
+ "commands": [
+  "./rerun-env-a1/bin/python -m pytest -q -p no:cacheprovider ./tests",
+  "./rerun-env-a1/bin/python ./scripts/run_primary.py --out ./results/amendment-1-rerun-clean/primary",
+  "./rerun-env-a1/bin/python ./scripts/run_amendment1.py --out ./results/amendment-1-rerun-clean/amendment-1",
+  "./rerun-env-a1/bin/python ./validate/validate_amendment1.py --record results/amendment-1-rerun-clean/amendment-1/amendment-1.json --out results/amendment-1-rerun-clean-validation.json"
+ ],
+ "steps": [
+  {
+   "step": "tests",
+   "started": "2026-12-16T05:29:44+0530",
+   "returncode": 0,
+   "seconds": 47.643,
+   "stdout_tail": "...............                                                          [100%]\n15 passed in 43.52s\n",
+   "stderr_tail": ""
+  },
+  {
+   "step": "primary",
+   "started": "2026-12-16T05:30:31+0530",
+   "returncode": 0,
+   "seconds": 13.539,
+   "stdout_tail": "{\n \"delta\": -0.38888888888888884,\n \"ci95\": [\n  -0.5491832140383284,\n  -0.21373882690676588\n ],\n \"acc_rule\": 0.373015873015873,\n \"acc_const\": 0.7619047619047619,\n \"n_queries\": 126,\n \"n_clusters\": 46,\n \"n_keep_correct\": 47,\n \"share_helps\": 0.7619047619047619,\n \"rule\": \"R2\",\n \"material\": 0.0,\n \"verdict\": \"rule worse than the better constant\"\n}\n",
+   "stderr_tail": ""
+  },
+  {
+   "step": "amendment1",
+   "started": "2026-12-16T05:30:45+0530",
+   "returncode": 0,
+   "seconds": 8.837,
+   "stdout_tail": ": [\n   -0.5496195844497245,\n   -0.21295384951881027\n  ]\n },\n \"R1_D1_250_fwd\": {\n  \"n_correct\": 35,\n  \"delta_vs_always_keep\": -0.4841269841269841,\n  \"ci95_vs_always_keep\": [\n   -0.6475409836065573,\n   -0.3057851239669422\n  ]\n },\n \"R1_D1_250_rev\": {\n  \"n_correct\": 93,\n  \"delta_vs_always_keep\": -0.023809523809523725,\n  \"ci95_vs_always_keep\": [\n   -0.08823529411764697,\n   0.03305785123966942\n  ]\n }\n}\n",
+   "stderr_tail": "\n./src/amendment1.py:74: RuntimeWarning: overflow encountered in matmul\n  return self.w @ np.asarray(x, dtype=float) / self.wsum\n./src/amendment1.py:74: RuntimeWarning: invalid value encountered in matmul\n  return self.w @ np.asarray(x, dtype=float) / self.wsum\n"
+  }
+ ],
+ "compared": [
+  "results/primary/primary.json vs results/amendment-1-rerun-clean/primary/primary.json: every key",
+  "results/amendment-1/amendment-1.json vs results/amendment-1-rerun-clean/amendment-1/amendment-1.json: every key"
+ ],
+ "excluded_fields": [
+  "computed_at"
+ ],
+ "tolerances": {
+  "all": "exact (PROTOCOL.md Rerun tolerance; AMENDMENT-1 uses the same resampling stream rule)"
+ },
+ "sha256": {
+  "results/primary/primary.json": "fe448c5e1294db67339c424fa04d59435dd72e82dabb7454f3ccafc9be99db43",
+  "results/amendment-1-rerun-clean/primary/primary.json": "cd152d60cfb304393d3037a13454d8951930134bbb78d11529a686f804626ac4",
+  "results/amendment-1/amendment-1.json": "2317ed32d95be3b2731ff5250f42840d1089cc6b0b6650b1910e2b92076bcbf4",
+  "results/amendment-1-rerun-clean/amendment-1/amendment-1.json": "1e5823ffb2c02af6b88c9e2be37aad0f429169ba828125b893220e6fe06a2e93"
+ },
+ "tests_passed": true,
+ "second_implementation_on_rerun": {
+  "record": "results/amendment-1-rerun-clean-validation.json",
+  "returncode": 0,
+  "passed": true,
+  "n_checks": 2522,
+  "n_failed": 0
+ },
+ "matched": true,
+ "differences": [],
+ "n_differences": 0
+}

@@ -1,0 +1,16 @@
+Using CPython 3.12.13
+Resolved 13 packages in 289ms
+Using CPython 3.12.13
+Creating virtual environment at: ./.venv
+Installed 11 packages in 1.23s
+ + iniconfig==2.3.1
+ + numpy==2.2.6
+ + packaging==26.4
+ + pandas==2.3.3
+ + pluggy==1.7.0
+ + pygments==2.21.0
+ + pytest==8.4.2
+ + python-dateutil==4.0.0
+ + pytz==2026.6
+ + scipy==1.16.3
+ + tzdata==2026.6

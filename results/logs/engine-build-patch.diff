@@ -1,0 +1,14 @@
+--- a/treeTracker/pom.xml
++++ b/treeTracker/pom.xml
+@@ -103,6 +103,11 @@
+     </dependencyManagement>
+ 
+     <dependencies>
++        <dependency>
++            <groupId>org.redisson</groupId>
++            <artifactId>redisson</artifactId>
++            <version>3.17.7</version>
++        </dependency>
+         <dependency>
+             <groupId>org.apache.calcite</groupId>
+             <artifactId>calcite-core</artifactId>

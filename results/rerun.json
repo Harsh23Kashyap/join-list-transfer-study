@@ -1,0 +1,118 @@
+{
+ "label": "clean rerun",
+ "environment": "fresh venv rerun-env built from environment/uv.lock with UV_NO_CACHE=1 (results/logs/rerun-env-build.log); PYTHONDONTWRITEBYTECODE=1, PYTHONPYCACHEPREFIX set to an empty new folder so no earlier bytecode is read, pytest cache provider off, minimal environment with no credentials; new output directory results/rerun-clean",
+ "commands": [
+  "./rerun-env/bin/python -m pytest -q -p no:cacheprovider ./tests",
+  "./rerun-env/bin/python ./scripts/run_primary.py --out ./results/rerun-clean/primary",
+  "./rerun-env/bin/python -c import run_baseline as m; m.OUT = './results/rerun-clean/baseline/baseline-ssb.json'; m.main()",
+  "./rerun-env/bin/python -c import design_check as m; m.OUT = './results/rerun-clean/baseline/design-check-ssb.json'; m.main()",
+  "./rerun-env/bin/python -c import power_check as m; m.OUT = './results/rerun-clean/baseline/power-check.json'; m.main()",
+  "validate/validate_primary.py --record results/rerun-clean/primary/primary.json"
+ ],
+ "steps": [
+  {
+   "step": "tests",
+   "started": "2026-12-16T03:00:24+0530",
+   "returncode": 0,
+   "seconds": 38.269,
+   "stdout_tail": ".........                                                                [100%]\n9 passed in 37.63s\n",
+   "stderr_tail": ""
+  },
+  {
+   "step": "primary",
+   "started": "2026-12-16T03:01:02+0530",
+   "returncode": 0,
+   "seconds": 2.99,
+   "stdout_tail": "[\n  -0.5491832140383284,\n  -0.21373882690676588\n ],\n \"acc_rule\": 0.373015873015873,\n \"acc_const\": 0.7619047619047619,\n \"n_queries\": 126,\n \"n_clusters\": 46,\n \"n_keep_correct\": 47,\n \"share_helps\": 0.7619047619047619,\n \"rule\": \"R2\",\n \"material\": 0.0,\n \"verdict\": \"rule worse than the better constant\"\n}\n",
+   "stderr_tail": ""
+  },
+  {
+   "step": "run_baseline",
+   "started": "2026-12-16T03:01:05+0530",
+   "returncode": 0,
+   "seconds": 2.454,
+   "stdout_tail": "25742296,\n   \"fast_mean_of_ratios\": 317.6145956026724,\n   \"slow_ratio_of_sums\": 131.0377931852331,\n   \"fast_ratio_of_sums\": 106.52593002920791\n  }\n },\n \"B4_zero_overhead\": {\n  \"n\": 13,\n  \"above\": 0,\n  \"equal\": 0,\n  \"below\": 13\n },\n \"B5\": {\n  \"ttj_fastest\": 6,\n  \"ttj_within_10pct\": 9,\n  \"n\": 13\n }\n}\n",
+   "stderr_tail": ""
+  },
+  {
+   "step": "design_check",
+   "started": "2026-12-16T03:01:08+0530",
+   "returncode": 0,
+   "seconds": 2.256,
+   "stdout_tail": " better constant\"\n },\n \"R2_vs_R1\": {\n  \"diff\": 0.46153846153846156,\n  \"ci95\": [\n   0.23076923076923078,\n   0.6923076923076923\n  ],\n  \"only_b_correct\": 6,\n  \"only_a_correct\": 0,\n  \"n\": 13,\n  \"a\": \"R1\",\n  \"b\": \"R2\"\n },\n \"R1_best_any_threshold_either_direction\": 10,\n \"R1_any_threshold_in_182_318\": 9\n}\n",
+   "stderr_tail": ""
+  },
+  {
+   "step": "power_check",
+   "started": "2026-12-16T03:01:10+0530",
+   "returncode": 0,
+   "seconds": 29.706,
+   "stdout_tail": ".19369978939794613}\n{'material_share': 1.0, 'acc_const': 0.75, 'gap': 0.25, 'icc': 0.0, 'power_lower_bound_above_0': 1.0, 'mean_ci_width': 0.15174145687730017}\n{'material_share': 1.0, 'acc_const': 0.75, 'gap': 0.25, 'icc': 0.3, 'power_lower_bound_above_0': 1.0, 'mean_ci_width': 0.17905812781751224}\n",
+   "stderr_tail": ""
+  }
+ ],
+ "compared": [
+  "results/primary/primary.json vs results/rerun-clean/primary/primary.json: every key",
+  "results/baseline/baseline-ssb.json vs results/rerun-clean/baseline/baseline-ssb.json: every key",
+  "results/baseline/design-check-ssb.json vs results/rerun-clean/baseline/design-check-ssb.json: every key",
+  "results/baseline/power-check.json vs results/rerun-clean/baseline/power-check.json: every key"
+ ],
+ "excluded_fields": [
+  "computed_at"
+ ],
+ "tolerances": {
+  "all": "exact (PROTOCOL.md Rerun tolerance)"
+ },
+ "sha256": {
+  "results/primary/primary.json": "fe448c5e1294db67339c424fa04d59435dd72e82dabb7454f3ccafc9be99db43",
+  "results/rerun-clean/primary/primary.json": "92c89ca36f4701b5394d0e1300d13aee465db8d40c856d44e8bbccc55ae2421b",
+  "results/baseline/baseline-ssb.json": "90b588711afce4726c3e65e53469e6c4d03ba44dff8552d3ed61a34acef3a679",
+  "results/rerun-clean/baseline/baseline-ssb.json": "2c69d15f32ecdbd5ef60e5c1556d700c3ab6ecddf2a3a9d570725ac08ca3ec9d",
+  "results/baseline/design-check-ssb.json": "a6abc13afd8ee381e6fe4ba00684f98d3546828246e49c43fdeb078a40eaec44",
+  "results/rerun-clean/baseline/design-check-ssb.json": "a6abc13afd8ee381e6fe4ba00684f98d3546828246e49c43fdeb078a40eaec44",
+  "results/baseline/power-check.json": "3acce278efa82ea437fbde51b9ef3e9a067585a9218a52a1f22eb20d27d8fdef",
+  "results/rerun-clean/baseline/power-check.json": "d61ca3d6b3d1b1b14d791b0d0ddfb5b4f56bab666f101ca8d5f564fbaa73c901"
+ },
+ "tests_passed": true,
+ "second_implementation_on_rerun": {
+  "record": "results/rerun-clean-validation.json",
+  "returncode": 0
+ },
+ "matched": false,
+ "differences": [
+  "results/rerun-clean/baseline/baseline-ssb.json/per_query/0/m: only in one file",
+  "results/rerun-clean/baseline/baseline-ssb.json/per_query/1/m: only in one file",
+  "results/rerun-clean/baseline/baseline-ssb.json/per_query/2/m: only in one file",
+  "results/rerun-clean/baseline/baseline-ssb.json/per_query/3/m: only in one file",
+  "results/rerun-clean/baseline/baseline-ssb.json/per_query/4/m: only in one file",
+  "results/rerun-clean/baseline/baseline-ssb.json/per_query/5/m: only in one file",
+  "results/rerun-clean/baseline/baseline-ssb.json/per_query/6/m: only in one file",
+  "results/rerun-clean/baseline/baseline-ssb.json/per_query/7/m: only in one file",
+  "results/rerun-clean/baseline/baseline-ssb.json/per_query/8/m: only in one file",
+  "results/rerun-clean/baseline/baseline-ssb.json/per_query/9/m: only in one file",
+  "results/rerun-clean/baseline/baseline-ssb.json/per_query/10/m: only in one file",
+  "results/rerun-clean/baseline/baseline-ssb.json/per_query/11/m: only in one file",
+  "results/rerun-clean/baseline/baseline-ssb.json/per_query/12/m: only in one file",
+  "results/rerun-clean/baseline/power-check.json/dev_slice/primary_on_dev_all/rule: only in one file",
+  "results/rerun-clean/baseline/power-check.json/dev_slice/primary_on_dev_all/material: only in one file",
+  "results/rerun-clean/baseline/power-check.json/dev_slice/primary_on_dev_all/acc_rule: 0.5384615384615384 vs 1.0",
+  "results/rerun-clean/baseline/power-check.json/dev_slice/primary_on_dev_all/ci95/0: -0.38461538461538464 vs 0.15384615384615385",
+  "results/rerun-clean/baseline/power-check.json/dev_slice/primary_on_dev_all/ci95/1: 0.23076923076923084 vs 0.46153846153846156",
+  "results/rerun-clean/baseline/power-check.json/dev_slice/primary_on_dev_all/delta: 0.0 vs 0.46153846153846156",
+  "results/rerun-clean/baseline/power-check.json/dev_slice/primary_on_dev_all/n_keep_correct: 7 vs 13",
+  "results/rerun-clean/baseline/power-check.json/dev_slice/primary_on_dev_all/verdict: 'inconclusive' vs 'rule better than the better constant'",
+  "results/rerun-clean/baseline/power-check.json/dev_slice/primary_on_dev_material/rule: only in one file",
+  "results/rerun-clean/baseline/power-check.json/dev_slice/primary_on_dev_material/material: only in one file",
+  "results/rerun-clean/baseline/power-check.json/dev_slice/primary_on_dev_material/acc_const: 0.6 vs 0.5384615384615384",
+  "results/rerun-clean/baseline/power-check.json/dev_slice/primary_on_dev_material/acc_rule: 0.5 vs 1.0",
+  "results/rerun-clean/baseline/power-check.json/dev_slice/primary_on_dev_material/ci95/0: -0.5 vs 0.15384615384615385",
+  "results/rerun-clean/baseline/power-check.json/dev_slice/primary_on_dev_material/ci95/1: 0.20000000000000007 vs 0.46153846153846156",
+  "results/rerun-clean/baseline/power-check.json/dev_slice/primary_on_dev_material/delta: -0.09999999999999998 vs 0.46153846153846156",
+  "results/rerun-clean/baseline/power-check.json/dev_slice/primary_on_dev_material/n_clusters: 10 vs 13",
+  "results/rerun-clean/baseline/power-check.json/dev_slice/primary_on_dev_material/n_keep_correct: 5 vs 13",
+  "results/rerun-clean/baseline/power-check.json/dev_slice/primary_on_dev_material/n_queries: 10 vs 13",
+  "results/rerun-clean/baseline/power-check.json/dev_slice/primary_on_dev_material/share_helps: 0.6 vs 0.46153846153846156",
+  "results/rerun-clean/baseline/power-check.json/dev_slice/primary_on_dev_material/verdict: 'inconclusive' vs 'rule better than the better constant'"
+ ],
+ "n_differences": 33
+}

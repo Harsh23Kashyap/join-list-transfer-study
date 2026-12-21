@@ -1,0 +1,25 @@
+{
+ "disposition": "non-match reported",
+ "rerun_record": "results/rerun.json (written once, not edited)",
+ "affected_claims": [
+  "C14",
+  "C5",
+  "C6",
+  "dev-slice:power-check.dev_slice",
+  "dev-slice:baseline-ssb.per_query"
+ ],
+ "affected_claims_note": "No claims.json exists yet; these ids name the affected development-slice outputs. The findings stage maps them to claim ids and states the non-match beside them.",
+ "not_affected": [
+  "results/primary/primary.json: every key except computed_at matched exactly in the clean rerun",
+  "results/baseline/power-check.json simulations (the power and interval-width basis cited in PROTOCOL.md): matched exactly",
+  "results/baseline/power-check.json dev_slice ordering and per_query: matched exactly",
+  "results/baseline/design-check-ssb.json: matched exactly",
+  "results/baseline/baseline-ssb.json: every value present in the first file matched exactly"
+ ],
+ "cause": "The three development-slice scripts are not sealed and were first run at 02:43 to 02:45 against the analysis code as it stood before the design change; the sealed src/analysis.py (02:49) added the per-query field m and changed the defaults of primary() to rule R2 on all queries. Rerunning the same scripts under the sealed code therefore (a) adds m to the 13 baseline-ssb per_query rows and (b) changes the power-check dev_slice blocks from R1 (SSB, 7 of 13 correct, delta 0.0; material subset 5 of 10, delta -0.10) to R2 (13 of 13, delta +0.46, in sample, the same result design-check-ssb.json already records). This is a code-version difference between the first run and the sealed code, not run-to-run noise.",
+ "action": "Not retried. Findings must cite power-check.json only for its simulations, and must label the power-check dev_slice block as computed with the pre-seal code (rule R1).",
+ "claim_mapping": {
+  "dev-slice:power-check.dev_slice": "no claim cites it; C14 states the non-match",
+  "dev-slice:baseline-ssb.per_query": "C5 and C6 read other fields of results/baseline/baseline-ssb.json whose values matched; labelled released-output replay, never fresh reproduced"
+ }
+}

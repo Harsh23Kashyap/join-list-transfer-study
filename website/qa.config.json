@@ -1,0 +1,112 @@
+{
+ "base": "/",
+ "readySelector": "#app[data-ready]",
+ "retrySelector": "#retry",
+ "errorSelector": "#error",
+ "storageKeys": [
+  "treetracker-bench"
+ ],
+ "colorSchemes": [
+  "light",
+  "dark"
+ ],
+ "steps": [
+  {
+   "name": "all benchmarks, JOB 1a, four rules",
+   "actions": [
+    {
+     "click": ".seg__tab[data-bench=all]"
+    },
+    {
+     "click": ".qrow[data-id='job:1a']"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#sheet-h",
+      "JOB 1a"
+     ]
+    },
+    {
+     "text": [
+      "#detail",
+      "Tipping point, other reading"
+     ]
+    },
+    {
+     "text": [
+      "#page-status",
+      "126 queries"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "choose TPC-H",
+   "actions": [
+    {
+     "click": ".seg__tab[data-bench=tpch]"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#page-status",
+      "13 queries"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "select TPC-H Q9",
+   "actions": [
+    {
+     "click": ".qrow[data-id='tpch:9']"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#sheet-h",
+      "TPC-H Q9"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "open the limits",
+   "actions": [
+    {
+     "click": "#methods details:nth-of-type(4) summary"
+    }
+   ],
+   "expect": [
+    {
+     "visible": "#methods details:nth-of-type(4) .prose"
+    }
+   ]
+  }
+ ],
+ "motion": {
+  "reducedExpect": [
+   {
+    "hidden": "#play"
+   }
+  ],
+  "play": "#play",
+  "pausedExpect": [
+   {
+    "text": [
+     "#playstate",
+     "paused"
+    ]
+   }
+  ]
+ },
+ "export": {
+  "trigger": "#export",
+  "checker": "python3 website/tools/check_export.py {file}"
+ },
+ "minTabStops": 8
+}

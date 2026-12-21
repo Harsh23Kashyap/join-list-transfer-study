@@ -1,0 +1,16 @@
+{
+  "original_seals_preserved": true,
+  "redacted_public_copies": {
+    "src/ttj_data.py": {
+      "original_sha256": "bf3d5a8ddd2db36b85b8fd8062bd42525af3bb1ecb96e58d9073bb7ff308459b",
+      "public_sha256": "c4842eacdad5cfc9a3954584f94846c02f0c1a66df78de582157b06cc196d16e",
+      "change": "Received public copy redacts default workspace paths. Numerical logic and scientific data unchanged."
+    },
+    "PROTOCOL.md": {
+      "original_sha256": "464726ceebe2ee50ab2c98c3a404d557323d5e1173ad32faaf204422cbfba3e6",
+      "public_sha256": "c48306e65d5effed0da9159291bd03d5010d4dd975a63187dc7d91590476a80a",
+      "change": "Received public copy redacts default workspace paths. Numerical logic and scientific data unchanged."
+    }
+  },
+  "full_original_freeze_gate": "Requires the original sealed text bytes, not these redacted copies. Website build and saved-result checks have a separate scope."
+}

@@ -1,0 +1,13 @@
+{"t": 1797379251.920543, "event": "start", "commit": "4b82d9353812fe5612d5fca9111c465fa9b0ca5a"}
+{"t": 1797379252.063877, "event": "primary_report"}
+{"t": 1797379252.129874, "event": "report", "file": "2024-07-28T21:32:30.182783Z_perf_report.csv"}
+{"t": 1797379252.183927, "event": "report", "file": "2024-11-01T23:49:03.366177Z_perf_report.csv"}
+{"t": 1797379252.235989, "event": "report", "file": "2024-11-03T01:59:02.091966Z_perf_report.csv"}
+{"t": 1797379252.2893162, "event": "report", "file": "2024-11-03T23:22:33.790065Z_perf_report.csv"}
+{"t": 1797379252.361585, "event": "report", "file": "2024-11-15T10:08:35.268269Z_perf_report.csv"}
+{"t": 1797379252.472524, "event": "report", "file": "2024-11-23T00:15:19.317717Z_perf_report.csv"}
+{"t": 1797379252.560309, "event": "report", "file": "2024-11-24T23:40:33.613481Z_perf_report.csv"}
+{"t": 1797379252.675552, "event": "report", "file": "2024-12-22T01:26:27.330740Z_perf_report.csv"}
+{"t": 1797379252.928333, "event": "report", "file": "2025-02-23T02:27:39.886971Z_perf_report.csv"}
+{"t": 1797379253.781843, "event": "jmh"}
+{"t": 1797379253.8552, "event": "done", "out": "results/amendment-1-rerun-clean/amendment-1/amendment-1.json"}
