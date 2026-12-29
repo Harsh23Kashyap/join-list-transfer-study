@@ -1,5 +1,9 @@
 # TreeTracker Join: does the no-good list tipping point transfer?
 
+[Open the website](https://harsh-join-list-transfer-study.dhruv249983.chatgpt.site) · [Browse the source](https://github.com/Harsh23Kashyap/join-list-transfer-study)
+
+**Project guide:** [Results and limitations](FINDINGS.md) · [Study plan](PROTOCOL.md) · [Website setup](website/README.md)
+
 An independent study of TreeTracker Join: Simple, Optimal, Fast (Zeyuan Hu, Yisu Remy Wang, Daniel P. Miranker; ACM TODS 51(2), Article 12, 2026; DOI 10.1145/3774325), computed from the authors' released timings and counters at https://github.com/xxks-kkk/treetracker, commit 4b82d93 (MIT).
 
 ## The question
