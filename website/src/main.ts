@@ -81,6 +81,11 @@ function render(data: StudyData): void {
     const all = filtered();
     prefs.page = Math.min(prefs.page, pages() - 1);
     const slice = all.slice(prefs.page * PAGE_SIZE, prefs.page * PAGE_SIZE + PAGE_SIZE);
+    if (slice.length && !slice.some((q) => id(q) === prefs.selected)) {
+      prefs.selected = id(slice[0]);
+      save();
+      drawDetail();
+    }
     if (!slice.length) {
       const p = document.createElement("p");
       p.className = "empty";
@@ -229,6 +234,8 @@ function render(data: StudyData): void {
   pause.addEventListener("click", () => playback.pause());
   $("#reset").addEventListener("click", () => playback.reset());
 
+  const selectedIndex = filtered().findIndex((q) => id(q) === prefs.selected);
+  prefs.page = Math.max(0, Math.floor(selectedIndex / PAGE_SIZE));
   drawList();
   drawDetail();
 }

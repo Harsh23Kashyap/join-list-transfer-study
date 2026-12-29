@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="./assets/motion/motion.css">
   <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
   <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-  <script type="module" crossorigin src="./assets/main-Cq01s_i5.js"></script>
+  <script type="module" crossorigin src="./assets/main-Bpf9bkZD.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/style-CFrlxoyK.js">
   <link rel="stylesheet" crossorigin href="./assets/style-yA1wvVw2.css">
 </head>
@@ -51,7 +51,7 @@
       <div class="hero-text hero__grid">
       <div class="hero__c">
         <h1 id="hero-h">When should TreeTracker keep its no-good list?</h1>
-        <p class="hero__lead">The paper proves its join never makes more hash probes than binary hash join on the same plan. We replayed the released runs and tested when its no-good list should stay on, across 126 held-out JOB and TPC-H queries.</p>
+        <p class="hero__lead">The paper proves its join never makes more hash probes than binary hash join on the same plan. We replayed the released runs and tested when its no-good list should stay on, across 126 held-out JOB and TPC-H queries. The probe rule did not beat always keeping the list.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="#bench">Compare the four rules</a>
           <a class="btn btn--secondary hero__second" href="#paper">Read the paper's claims</a>
@@ -248,7 +248,7 @@
   <section class="section" id="bench" aria-labelledby="bench-h" data-screen="free" style="--h: 2">
     <div class="wrap">
       <h2 id="bench-h">Query bench for the 126 held-out queries</h2>
-      <p class="section__lead">Pick a query to read its released counters and timings on the sealed reports, see which variant ran faster, and compare what each of the four rules would have chosen.</p>
+      <p class="section__lead">Choose a query to compare the four rules with the released timings and counters. The record shows which variant ran faster and what each rule would have chosen.</p>
       <p id="status" class="status" role="status" aria-live="polite" aria-busy="true">Loading the saved results</p>
       <div id="error" class="error" hidden>
         <p>The saved results did not load. Check the connection and press Retry.</p>
@@ -256,7 +256,7 @@
       </div>
       <div id="app" class="bench" hidden>
         <div class="bench__list">
-          <p class="bench__how">Choose a benchmark, then a query. The four marks on each query are the four rules in order: always keep, R2, then the tipping point in the Section 6.2 reading and in the other reading. A filled mark is the faster variant, an outlined one the slower.</p>
+          <p class="bench__how">Choose a benchmark, then a query. The four marks show the rules in order: always keep, R2, then the two readings of the Section 6.2 tipping point. A filled mark means the rule picked the faster variant; an outline means it picked the slower one.</p>
           <div class="seg" role="tablist" aria-label="Benchmark">
             <button class="seg__tab" role="tab" type="button" data-bench="all" aria-selected="true" aria-controls="query-list">All benchmarks</button>
             <button class="seg__tab" role="tab" type="button" data-bench="job" aria-selected="false" aria-controls="query-list" tabindex="-1">JOB</button>
@@ -282,7 +282,7 @@
 
   <section class="section" id="methods" aria-labelledby="methods-h">
     <div class="wrap">
-      <h2 id="methods-h">Methods, limits and sources for this study</h2>
+      <h2 id="methods-h">Methods, limits and sources</h2>
       <div class="methods-grid">
       <div class="disclosures">
         <details>
@@ -290,7 +290,7 @@
           <div class="prose"><p>It loads one data file built from the validated results and lists the 126 held-out queries with the labels of the sealed reports. For a chosen query it shows the released hash-probe counts of hash join, TTJ and TTJ without the list, the list size, the root relation's size, the two rule features and the three released timings. The download is a decision record with the data file's SHA-256 and the claim ids it rests on; <code>tools/check_export.py</code> rebuilds every field from the data file and rejects a record that differs.</p></div>
         </details>
         <details>
-          <summary>The held-out test, our extension<svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <summary>How we tested the rules<svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
           <div class="prose">
             <p>The protocol was locally hash-sealed before the held-out queries were scored. R2 keeps the list when it saves at least 1.5 hash probes per root tuple; the cut point was tuned on the 13 SSB queries. The root size it divides by is the row count of each query's own predicate-filtered table, so it is measured after predicates (a source trace); it varies across queries in 19 of 33 JOB templates. Intervals resample the 46 clusters (JOB templates and single TPC-H queries) 10,000 times.</p>
             <p>The tipping point is scored in both directions. The Section 6.2 sentence of arXiv 2403.01631v4 ("surpassing the threshold where benefits outweigh costs") supports keeping the list above the threshold; the TODS revision manuscript drops that sentence, and the Section 6.1 sentence can also be read the other way. The other reading, the run sweep, the strata and the JMH check were added by an amendment, sealed before it ran.</p>
@@ -308,7 +308,7 @@
         <details>
           <summary>Limits of this study<svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
           <div class="prose">
-            <p>Every timing is the authors', from one machine; we measured nothing ourselves. The authors' Java engine at commit 4b82d93 built on this laptop with 2 build-only changes, but fresh paired timings were not run: the TPC-H and IMDB databases are not on the laptop, and the run needs at least 5.6 machine hours alone.</p>
+            <p>Every timing is the authors', from one machine. We did not collect fresh timings. The authors' Java engine at commit 4b82d93 built on this laptop with 2 build-only changes, but fresh paired timings were not run: the TPC-H and IMDB databases are not on the laptop, and the run needs at least 5.6 machine hours alone.</p>
             <p>Each interval resamples JOB templates and TPC-H queries on the labels of the report it uses; it leaves out JMH and run-to-run noise, which the run sweep and the JMH check look at instead. Across the 9 usable released JOB runs, always keeping the list is correct on 74 to 113 of 113 queries, so the labels move between runs. R2 reads its feature from released counters, which a real optimizer would have to estimate first, so its score is a best-case bound.</p>
           </div>
         </details>
