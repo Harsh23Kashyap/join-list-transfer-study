@@ -338,3 +338,10 @@ footer.closing > .wrap { display: grid; grid-template-rows: auto auto; align-con
 }
 
 @media (max-width: 639px) { .vt__n { white-space: normal; display: block; } .vtable .chip { white-space: nowrap; } .vtable th, .vtable td { min-width: 8rem; } .vtable tbody th { min-width: 9rem; } }
+
+@media (max-width: 639px) {
+  .ledger__head { flex-wrap: wrap; gap: 0.5rem 1rem; }
+  .ledger__head > *, .sheet { overflow-wrap: anywhere; }
+  .sheet { grid-template-columns: minmax(0, 1fr); }
+  .sheet .verdict { white-space: normal; }
+}
