@@ -345,3 +345,45 @@ footer.closing > .wrap { display: grid; grid-template-rows: auto auto; align-con
   .sheet { grid-template-columns: minmax(0, 1fr); }
   .sheet .verdict { white-space: normal; }
 }
+
+/* Keep replay bars and hero actions within the viewport at larger text sizes. */
+.pbar {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.pbar:has(.pbar__track) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+}
+.hero .hero__c {
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+.hero .btn-row {
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+}
+.hero .btn-row > * {
+  max-inline-size: 100%;
+  white-space: normal;
+}
+@media (max-width: 850px) {
+  .hero > .wrap,
+  .section > .wrap,
+  #main .wrap,
+  footer .wrap {
+    width: calc(100% - 48px);
+    min-width: 0;
+    margin-inline: auto;
+  }
+  .hero .hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero .hero__c,
+  .hero .hero__window {
+    grid-column: 1 / -1;
+  }
+  #main .wrap > * {
+    min-inline-size: 0;
+  }
+}
